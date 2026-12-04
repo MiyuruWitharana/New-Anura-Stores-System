@@ -53,7 +53,7 @@
 
       <!-- Add New Item Button -->
       <button onclick="openItemModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
-        <i class="fa-solid fa-box"></i>
+        <i class="fa-solid fa-plus-circle text-amber-400"></i>
         <span>Items (<span id="total-item-count">0</span>)</span>
       </button>
 
@@ -65,7 +65,7 @@
     </div>
   </header>
 
-  <!-- BILL COMPLETED CONFIRMATION BANNER / MODAL POPUP -->
+  <!-- BILL COMPLETED CONFIRMATION MODAL -->
   <div id="bill-done-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl transform transition-all space-y-4">
       <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl shadow-inner">
@@ -110,29 +110,31 @@
     <!-- LEFT PANEL: ITEM SELECTOR (55% Width) -->
     <div class="w-full lg:w-[55%] flex flex-col bg-slate-100 border-r border-slate-300 h-full">
       
-      <!-- Search & Filter Bar -->
-      <div class="p-3.5 bg-white border-b border-slate-200 flex flex-wrap items-center gap-2.5">
-        <div class="relative flex-1 min-w-[200px]">
+      <!-- Search Bar & View Switcher (Category Removed) -->
+      <div class="p-3.5 bg-white border-b border-slate-200 flex items-center gap-3">
+        <div class="relative flex-1">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400"></i>
           <input 
             type="text" 
             id="search-input" 
             oninput="renderProducts()" 
-            placeholder="Search Item Code or Name to add to current bill..." 
+            placeholder="Search Item Code or Name (e.g. ITM-01, Rice, Biscuit)..." 
             class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
           />
         </div>
 
-        <select id="category-filter" onchange="renderProducts()" class="bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
-          <option value="ALL">All Categories</option>
-          <option value="Food & Grocery">Food & Grocery</option>
-          <option value="Beverages">Beverages</option>
-          <option value="Biscuits & Snacks">Biscuits & Snacks</option>
-          <option value="Household & Care">Household & Care</option>
-        </select>
+        <!-- View Switcher: List vs Image Cards -->
+        <div class="flex bg-slate-200 p-1 rounded-lg shrink-0">
+          <button id="btn-list-view" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-list"></i> List
+          </button>
+          <button id="btn-card-view" onclick="setViewMode('card')" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-grip"></i> Cards
+          </button>
+        </div>
       </div>
 
-      <!-- Product Table -->
+      <!-- Product Display Area -->
       <div id="product-container" class="flex-1 overflow-y-auto p-3.5">
         <!-- Rendered by JS -->
       </div>
@@ -255,7 +257,7 @@
         <!-- Decision Insights Grid (3 Columns) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           
-          <!-- 1. Top Selling Items (Restock Priority) -->
+          <!-- 1. Top Selling Items -->
           <div class="bg-white rounded-xl border border-emerald-200 overflow-hidden shadow-sm">
             <div class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-xs uppercase flex items-center justify-between">
               <span><i class="fa-solid fa-arrow-trend-up mr-1.5"></i> වැඩියෙන්ම විකිණුණු භාණ්ඩ (Top Sold)</span>
@@ -265,7 +267,7 @@
             </div>
           </div>
 
-          <!-- 2. High Return Items (Action Needed) -->
+          <!-- 2. High Return Items -->
           <div class="bg-white rounded-xl border border-rose-200 overflow-hidden shadow-sm">
             <div class="px-4 py-2.5 bg-rose-600 text-white font-bold text-xs uppercase flex items-center justify-between">
               <span><i class="fa-solid fa-rotate-left mr-1.5"></i> වැඩියෙන්ම Return වූ භාණ්ඩ</span>
@@ -317,7 +319,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: ADD NEW ITEM MODAL -->
+  <!-- MODAL 2: ADD NEW ITEM MODAL (WITH OPTIONAL IMAGE URL) -->
   <!-- ========================================================= -->
   <div id="item-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
@@ -328,34 +330,30 @@
       <form onsubmit="addNewItem(event)" class="p-5 space-y-3 text-sm">
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Item Code</label>
-            <input type="text" id="new-code" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Item Code *</label>
+            <input type="text" id="new-code" required class="w-full px-3 py-2 border border-slate-300 rounded-lg mono" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Category</label>
-            <select id="new-category" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-              <option value="Food & Grocery">Food & Grocery</option>
-              <option value="Beverages">Beverages</option>
-              <option value="Biscuits & Snacks">Biscuits & Snacks</option>
-              <option value="Household & Care">Household & Care</option>
-            </select>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Unit Price (Rs.) *</label>
+            <input type="number" id="new-price" required min="1" step="0.01" placeholder="250.00" class="w-full px-3 py-2 border border-slate-300 rounded-lg mono" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Item Name</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Item Name *</label>
           <input type="text" id="new-name" required placeholder="e.g. Cream Cracker 500g" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Unit Price (Rs.)</label>
-            <input type="number" id="new-price" required min="1" step="0.01" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Opening Stock *</label>
+            <input type="number" id="new-stock" required min="0" placeholder="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg mono" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Opening Stock</label>
-            <input type="number" id="new-stock" required min="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Image URL (Optional)</label>
+            <input type="url" id="new-image" placeholder="Leave empty for logo" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" />
           </div>
         </div>
-        <div class="pt-3 flex justify-end gap-2">
+        <p class="text-[11px] text-slate-400">* Image URL එකක් නොදැම්මොත් ඉබේම Agency Logo එක වැටේ.</p>
+        <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-lg bg-slate-200 font-bold text-slate-700">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Save Item</button>
         </div>
@@ -367,102 +365,167 @@
   <!-- JAVASCRIPT LOGIC -->
   <!-- ========================================================= -->
   <script>
-    // Sample 32 Agency Items
+    // Sample 32 Agency Items (Some with images, most without images to show Default Agency Logo)
     let products = [
-      { id: 1, code: "ITM-01", name: "Samba Rice 5kg Pack", category: "Food & Grocery", price: 1120.00, stock: 85 },
-      { id: 2, code: "ITM-02", name: "Nadu Rice 5kg Pack", category: "Food & Grocery", price: 1050.00, stock: 120 },
-      { id: 3, code: "ITM-03", name: "White Sugar 1kg", category: "Food & Grocery", price: 245.00, stock: 200 },
-      { id: 4, code: "ITM-04", name: "Red Dhal (Mysore) 1kg", category: "Food & Grocery", price: 310.00, stock: 150 },
-      { id: 5, code: "ITM-05", name: "Wheat Flour 1kg", category: "Food & Grocery", price: 195.00, stock: 180 },
-      { id: 6, code: "ITM-06", name: "Coconut Oil 1L Bottle", category: "Food & Grocery", price: 680.00, stock: 65 },
-      { id: 7, code: "ITM-07", name: "Table Salt 400g", category: "Food & Grocery", price: 85.00, stock: 300 },
-      { id: 8, code: "ITM-08", name: "Chilli Powder 100g", category: "Food & Grocery", price: 160.00, stock: 140 },
-      { id: 9, code: "ITM-09", name: "Curry Powder 100g", category: "Food & Grocery", price: 135.00, stock: 130 },
-      { id: 10, code: "ITM-10", name: "Ceylon Tea 200g Pack", category: "Beverages", price: 420.00, stock: 95 },
-      { id: 11, code: "ITM-11", name: "Full Cream Milk Powder 400g", category: "Beverages", price: 1020.00, stock: 75 },
-      { id: 12, code: "ITM-12", name: "Malt Drink 400g", category: "Beverages", price: 890.00, stock: 50 },
-      { id: 13, code: "ITM-13", name: "Orange Cordial 750ml", category: "Beverages", price: 540.00, stock: 45 },
-      { id: 14, code: "ITM-14", name: "Ginger Beer 1.5L", category: "Beverages", price: 320.00, stock: 80 },
-      { id: 15, code: "ITM-15", name: "Cream Cracker 490g", category: "Biscuits & Snacks", price: 340.00, stock: 110 },
-      { id: 16, code: "ITM-16", name: "Marie Biscuit 320g", category: "Biscuits & Snacks", price: 210.00, stock: 140 },
-      { id: 17, code: "ITM-17", name: "Chocolate Cream Biscuit 100g", category: "Biscuits & Snacks", price: 120.00, stock: 220 },
-      { id: 18, code: "ITM-18", name: "Lemon Puff 200g", category: "Biscuits & Snacks", price: 185.00, stock: 160 },
-      { id: 19, code: "ITM-19", name: "Tikiri Marie 80g", category: "Biscuits & Snacks", price: 75.00, stock: 250 },
-      { id: 20, code: "ITM-20", name: "Cassava Chips 50g", category: "Biscuits & Snacks", price: 90.00, stock: 190 },
-      { id: 21, code: "ITM-21", name: "Washing Powder 1kg", category: "Household & Care", price: 460.00, stock: 90 },
-      { id: 22, code: "ITM-22", name: "Laundry Soap Bar", category: "Household & Care", price: 130.00, stock: 240 },
-      { id: 23, code: "ITM-23", name: "Herbal Bath Soap 100g", category: "Household & Care", price: 145.00, stock: 175 },
-      { id: 24, code: "ITM-24", name: "Toothpaste 120g", category: "Household & Care", price: 230.00, stock: 115 },
-      { id: 25, code: "ITM-25", name: "Dishwash Liquid 500ml", category: "Household & Care", price: 280.00, stock: 85 },
-      { id: 26, code: "ITM-26", name: "Mosquito Coils (10s Box)", category: "Household & Care", price: 165.00, stock: 130 },
-      { id: 27, code: "ITM-27", name: "Soya Meat Curry 90g", category: "Food & Grocery", price: 115.00, stock: 210 },
-      { id: 28, code: "ITM-28", name: "Instant Noodles Pack", category: "Food & Grocery", price: 110.00, stock: 230 },
-      { id: 29, code: "ITM-29", name: "Tomato Sauce 400g", category: "Food & Grocery", price: 360.00, stock: 60 },
-      { id: 30, code: "ITM-30", name: "Canned Fish 425g", category: "Food & Grocery", price: 590.00, stock: 70 },
-      { id: 31, code: "ITM-31", name: "Kithul Treacle 375ml", category: "Food & Grocery", price: 650.00, stock: 40 },
-      { id: 32, code: "ITM-32", name: "Bottled Water 1L", category: "Beverages", price: 100.00, stock: 300 }
+      { id: 1, code: "ITM-01", name: "Samba Rice 5kg Pack", price: 1120.00, stock: 85, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&q=80" },
+      { id: 2, code: "ITM-02", name: "Nadu Rice 5kg Pack", price: 1050.00, stock: 120, image: "" },
+      { id: 3, code: "ITM-03", name: "White Sugar 1kg", price: 245.00, stock: 200, image: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=200&q=80" },
+      { id: 4, code: "ITM-04", name: "Red Dhal (Mysore) 1kg", price: 310.00, stock: 150, image: "" },
+      { id: 5, code: "ITM-05", name: "Wheat Flour 1kg", price: 195.00, stock: 180, image: "" },
+      { id: 6, code: "ITM-06", name: "Coconut Oil 1L Bottle", price: 680.00, stock: 65, image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200&q=80" },
+      { id: 7, code: "ITM-07", name: "Table Salt 400g", price: 85.00, stock: 300, image: "" },
+      { id: 8, code: "ITM-08", name: "Chilli Powder 100g", price: 160.00, stock: 140, image: "" },
+      { id: 9, code: "ITM-09", name: "Curry Powder 100g", price: 135.00, stock: 130, image: "" },
+      { id: 10, code: "ITM-10", name: "Ceylon Tea 200g Pack", price: 420.00, stock: 95, image: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=200&q=80" },
+      { id: 11, code: "ITM-11", name: "Full Cream Milk Powder 400g", price: 1020.00, stock: 75, image: "" },
+      { id: 12, code: "ITM-12", name: "Malt Drink 400g", price: 890.00, stock: 50, image: "" },
+      { id: 13, code: "ITM-13", name: "Orange Cordial 750ml", price: 540.00, stock: 45, image: "" },
+      { id: 14, code: "ITM-14", name: "Ginger Beer 1.5L", price: 320.00, stock: 80, image: "" },
+      { id: 15, code: "ITM-15", name: "Cream Cracker 490g", price: 340.00, stock: 110, image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200&q=80" },
+      { id: 16, code: "ITM-16", name: "Marie Biscuit 320g", price: 210.00, stock: 140, image: "" },
+      { id: 17, code: "ITM-17", name: "Chocolate Cream Biscuit 100g", price: 120.00, stock: 220, image: "" },
+      { id: 18, code: "ITM-18", name: "Lemon Puff 200g", price: 185.00, stock: 160, image: "" },
+      { id: 19, code: "ITM-19", name: "Tikiri Marie 80g", price: 75.00, stock: 250, image: "" },
+      { id: 20, code: "ITM-20", name: "Cassava Chips 50g", price: 90.00, stock: 190, image: "" },
+      { id: 21, code: "ITM-21", name: "Washing Powder 1kg", price: 460.00, stock: 90, image: "" },
+      { id: 22, code: "ITM-22", name: "Laundry Soap Bar", price: 130.00, stock: 240, image: "" },
+      { id: 23, code: "ITM-23", name: "Herbal Bath Soap 100g", price: 145.00, stock: 175, image: "" },
+      { id: 24, code: "ITM-24", name: "Toothpaste 120g", price: 230.00, stock: 115, image: "" },
+      { id: 25, code: "ITM-25", name: "Dishwash Liquid 500ml", price: 280.00, stock: 85, image: "" },
+      { id: 26, code: "ITM-26", name: "Mosquito Coils (10s Box)", price: 165.00, stock: 130, image: "" },
+      { id: 27, code: "ITM-27", name: "Soya Meat Curry 90g", price: 115.00, stock: 210, image: "" },
+      { id: 28, code: "ITM-28", name: "Instant Noodles Pack", price: 110.00, stock: 230, image: "" },
+      { id: 29, code: "ITM-29", name: "Tomato Sauce 400g", price: 360.00, stock: 60, image: "" },
+      { id: 30, code: "ITM-30", name: "Canned Fish 425g", price: 590.00, stock: 70, image: "" },
+      { id: 31, code: "ITM-31", name: "Kithul Treacle 375ml", price: 650.00, stock: 40, image: "" },
+      { id: 32, code: "ITM-32", name: "Bottled Water 1L", price: 100.00, stock: 300, image: "" }
     ];
 
     let currentBillItems = [];
     let enteredBills = [];
     let autoBillSeq = 101;
+    let viewMode = 'card'; // Default set to 'card' so you can see the mini image/logo cards right away!
 
-    // Set initial auto bill number
     document.getElementById('bill-number').value = `BILL-${autoBillSeq}`;
 
-    // Render Product List
+    // Switch between List and Mini Image Card View
+    function setViewMode(mode) {
+      viewMode = mode;
+      const listBtn = document.getElementById('btn-list-view');
+      const cardBtn = document.getElementById('btn-card-view');
+      if (mode === 'list') {
+        listBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition";
+        cardBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition";
+      } else {
+        cardBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition";
+        listBtn.className = "px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition";
+      }
+      renderProducts();
+    }
+
+    // Helper: Get Image or Default Agency Logo HTML
+    function getItemThumbnail(p, sizeClass = "w-11 h-11") {
+      if (p.image && p.image.trim() !== "") {
+        return `
+          <div class="${sizeClass} rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0 relative">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;" class="w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 text-amber-400 flex flex-col items-center justify-center">
+              <i class="fa-solid fa-boxes-stacked text-xs"></i>
+              <span class="text-[7px] font-extrabold tracking-tighter mt-0.5 text-white">AGENCY</span>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="${sizeClass} rounded-lg bg-gradient-to-br from-slate-800 to-slate-900 text-amber-400 flex flex-col items-center justify-center shrink-0 shadow-inner border border-slate-700">
+            <i class="fa-solid fa-boxes-stacked text-sm"></i>
+            <span class="text-[7px] font-extrabold tracking-wider mt-0.5 text-slate-300">AGENCY</span>
+          </div>
+        `;
+      }
+    }
+
+    // Render Products (List or Mini Image Cards)
     function renderProducts() {
       const search = document.getElementById('search-input').value.toLowerCase();
-      const cat = document.getElementById('category-filter').value;
       const container = document.getElementById('product-container');
       document.getElementById('total-item-count').textContent = products.length;
 
-      const filtered = products.filter(p => {
-        const matchesSearch = p.name.toLowerCase().includes(search) || p.code.toLowerCase().includes(search);
-        const matchesCat = cat === 'ALL' || p.category === cat;
-        return matchesSearch && matchesCat;
-      });
+      const filtered = products.filter(p => 
+        p.name.toLowerCase().includes(search) || p.code.toLowerCase().includes(search)
+      );
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 text-slate-400">No items found.</div>`;
+        container.innerHTML = `<div class="text-center py-12 text-slate-400">No items match your search.</div>`;
         return;
       }
 
-      let html = `
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-800 text-white text-xs uppercase">
-                <th class="py-2.5 px-3">Code</th>
-                <th class="py-2.5 px-3">Item Name</th>
-                <th class="py-2.5 px-3 text-center">Stock</th>
-                <th class="py-2.5 px-3 text-right">Price (Rs.)</th>
-                <th class="py-2.5 px-3 text-center">Add</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-sm">
-      `;
-
-      filtered.forEach(p => {
-        html += `
-          <tr onclick="addItemToBill(${p.id})" class="hover:bg-amber-50 cursor-pointer transition">
-            <td class="py-2 px-3 font-bold text-slate-500 mono text-xs">${p.code}</td>
-            <td class="py-2 px-3 font-semibold text-slate-800">${p.name}</td>
-            <td class="py-2 px-3 text-center">
-              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.stock > 20 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${p.stock}</span>
-            </td>
-            <td class="py-2 px-3 text-right font-bold text-slate-900 mono">${p.price.toFixed(2)}</td>
-            <td class="py-2 px-3 text-center">
-              <button class="bg-amber-500 hover:bg-amber-600 text-white w-7 h-7 rounded-lg text-xs shadow-sm">
-                <i class="fa-solid fa-plus"></i>
-              </button>
-            </td>
-          </tr>
+      if (viewMode === 'list') {
+        let html = `
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white text-xs uppercase">
+                  <th class="py-2.5 px-3">Item</th>
+                  <th class="py-2.5 px-3 text-center">Stock</th>
+                  <th class="py-2.5 px-3 text-right">Price (Rs.)</th>
+                  <th class="py-2.5 px-3 text-center">Add</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
         `;
-      });
 
-      html += `</tbody></table></div>`;
-      container.innerHTML = html;
+        filtered.forEach(p => {
+          html += `
+            <tr onclick="addItemToBill(${p.id})" class="hover:bg-amber-50 cursor-pointer transition">
+              <td class="py-2 px-3 flex items-center gap-2.5">
+                ${getItemThumbnail(p, "w-9 h-9")}
+                <div>
+                  <p class="font-semibold text-slate-800 leading-tight">${p.name}</p>
+                  <span class="text-[11px] font-bold text-slate-400 mono">${p.code}</span>
+                </div>
+              </td>
+              <td class="py-2 px-3 text-center">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.stock > 20 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${p.stock}</span>
+              </td>
+              <td class="py-2 px-3 text-right font-bold text-slate-900 mono">${p.price.toFixed(2)}</td>
+              <td class="py-2 px-3 text-center">
+                <button class="bg-amber-500 hover:bg-amber-600 text-white w-7 h-7 rounded-lg text-xs shadow-sm">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table></div>`;
+        container.innerHTML = html;
+      } else {
+        // COMPACT IMAGE / LOGO CARD VIEW
+        let html = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">`;
+        filtered.forEach(p => {
+          html += `
+            <div onclick="addItemToBill(${p.id})" class="bg-white p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition flex items-center gap-2.5 group">
+              ${getItemThumbnail(p, "w-12 h-12")}
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] font-bold text-slate-400 mono">${p.code}</span>
+                  <span class="text-[10px] font-bold ${p.stock > 20 ? 'text-emerald-600' : 'text-rose-600'}">Qty: ${p.stock}</span>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 truncate group-hover:text-amber-600 transition">${p.name}</h3>
+                <div class="mt-1 flex justify-between items-center">
+                  <span class="text-xs font-extrabold text-slate-900 mono">Rs.${p.price.toFixed(2)}</span>
+                  <span class="w-5 h-5 rounded bg-amber-100 text-amber-700 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center text-[10px] transition">
+                    <i class="fa-solid fa-plus"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+      }
     }
 
     // Add Item to Current Bill
@@ -595,7 +658,6 @@
         grossSold += item.soldQty * item.price;
         totalReturn += item.returnQty * item.price;
 
-        // Update physical stock (Sold reduces stock; good returns could be handled separately, here net sold reduces stock)
         const prod = products.find(p => p.id === item.id);
         if (prod) {
           prod.stock = Math.max(0, prod.stock - item.soldQty);
@@ -604,7 +666,6 @@
 
       const netBill = grossSold - totalReturn;
 
-      // Record Bill
       enteredBills.push({
         billNo,
         shopName,
@@ -618,7 +679,6 @@
 
       document.getElementById('header-bill-count').textContent = enteredBills.length;
 
-      // Populate Completion Confirmation Modal
       document.getElementById('done-bill-no').textContent = billNo;
       document.getElementById('done-shop').textContent = `${shopName} (${routeName})`;
       document.getElementById('done-gross').textContent = `Rs. ${grossSold.toFixed(2)}`;
@@ -647,7 +707,6 @@
       let totalReturns = 0;
       let totalNet = 0;
 
-      // Aggregate per item & per route
       let itemStats = {};
       products.forEach(p => {
         itemStats[p.id] = { code: p.code, name: p.name, price: p.price, stock: p.stock, soldQty: 0, returnQty: 0, netRev: 0 };
@@ -780,9 +839,9 @@
         id: Date.now(),
         code: document.getElementById('new-code').value,
         name: document.getElementById('new-name').value,
-        category: document.getElementById('new-category').value,
         price: parseFloat(document.getElementById('new-price').value),
-        stock: parseInt(document.getElementById('new-stock').value)
+        stock: parseInt(document.getElementById('new-stock').value),
+        image: document.getElementById('new-image').value.trim()
       });
       closeItemModal();
       renderProducts();
@@ -790,7 +849,7 @@
     }
 
     // Initialize
-    renderProducts();
+    setViewMode('card');
   </script>
 </body>
 </html>
