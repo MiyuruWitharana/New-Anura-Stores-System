@@ -52,18 +52,15 @@
     </div>
 
     <div class="flex items-center gap-2.5 flex-wrap">
-      <!-- Current Load Selector & New Load Button -->
-      <div class="bg-slate-800 border border-cyan-500/40 px-3 py-1.5 rounded-xl flex items-center gap-2">
-        <span class="text-[11px] text-cyan-300 font-bold uppercase">Load:</span>
-        <input type="text" id="current-load" value="LOAD-01" class="w-24 bg-slate-900 text-white text-xs font-extrabold mono px-2 py-1 rounded border border-slate-700 focus:outline-none focus:border-cyan-400" />
-        <button onclick="startNewLoad()" title="Start Next Load" class="bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg transition">
-          + New Load
-        </button>
-      </div>
+      <!-- New Load Button (Adds new load qty to existing stock) -->
+      <button onclick="openNewLoadModal()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white px-3.5 py-2 rounded-xl text-sm font-extrabold flex items-center gap-2 transition shadow-lg shadow-amber-600/20">
+        <i class="fa-solid fa-truck-ramp-box"></i>
+        <span>New Load</span>
+      </button>
 
       <!-- Bills Counter Pill -->
       <div class="bg-slate-800/90 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
-        <span class="text-xs text-slate-400">Bills:</span>
+        <span class="text-xs text-slate-400">Bills Today:</span>
         <span id="header-bill-count" class="text-base font-extrabold text-cyan-400 mono">0</span>
       </div>
 
@@ -92,10 +89,6 @@
         <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mt-0.5">Bill Entry Completed & Recorded</p>
       </div>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm space-y-1.5 text-left">
-        <div class="flex justify-between">
-          <span class="text-slate-500">Load:</span>
-          <span id="done-load" class="font-bold mono text-cyan-700"></span>
-        </div>
         <div class="flex justify-between">
           <span class="text-slate-500">Bill No:</span>
           <span id="done-bill-no" class="font-bold mono text-slate-900"></span>
@@ -234,6 +227,56 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- MODAL 0: NEW LOAD MODAL (ADD NEW LOAD QTY TO STOCK) -->
+  <!-- ========================================================= -->
+  <div id="new-load-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-truck-ramp-box text-amber-400 text-xl"></i>
+          <div>
+            <h2 class="font-bold text-base">අලුත් Load එක Stock එකට එකතු කරන්න (New Load)</h2>
+            <p class="text-xs text-slate-400">දැනට තියෙන Stock එකට අලුත් Load Qty එක එකතු වේ</p>
+          </div>
+        </div>
+        <button onclick="closeNewLoadModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <div class="p-4 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-bold text-slate-700">Load Reference:</label>
+          <input type="text" id="load-ref-input" placeholder="e.g. LOAD-02" class="px-3 py-1.5 text-sm font-bold mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500" />
+        </div>
+        <input type="text" id="load-search-input" oninput="renderNewLoadRows()" placeholder="Filter item..." class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg w-52 focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead class="bg-slate-100 text-slate-600 border-b border-slate-300 sticky top-0">
+            <tr>
+              <th class="p-2.5">Item</th>
+              <th class="p-2.5 text-center">Current Stock</th>
+              <th class="p-2.5 text-center text-amber-700">+ Add Load Qty</th>
+              <th class="p-2.5 text-center text-emerald-700">New Total Stock</th>
+            </tr>
+          </thead>
+          <tbody id="new-load-rows" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+        <span id="new-load-summary" class="text-xs font-bold text-slate-600 mono">0 items selected to add</span>
+        <div class="flex gap-2">
+          <button onclick="closeNewLoadModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs">Cancel</button>
+          <button onclick="applyNewLoadToStock()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-extrabold text-xs shadow">
+            <i class="fa-solid fa-plus-circle mr-1"></i> Stock එකට එකතු කරන්න (Add to Stock)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- MODAL 1: AGENCY DECISION-MAKING ANALYTICS DASHBOARD -->
   <!-- ========================================================= -->
   <div id="analytics-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
@@ -247,7 +290,7 @@
             <h2 class="font-bold text-lg flex items-center gap-2">
               <span>A.W Distributors Smart System • Decision Report</span>
             </h2>
-            <p class="text-xs text-slate-400">NEW ANURA STORES (pvt)Ltd. • Load, Sales, Profit & Return Summary</p>
+            <p class="text-xs text-slate-400">NEW ANURA STORES (pvt)Ltd. • Sales, Profit, Returns & Load History</p>
           </div>
         </div>
         <button onclick="closeAnalyticsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -298,12 +341,12 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-xl border border-cyan-200 overflow-hidden shadow-xs">
-            <div class="px-4 py-2.5 bg-cyan-700 text-white font-bold text-xs uppercase">
-              <span><i class="fa-solid fa-truck-loading mr-1.5"></i> Load අනුව විකුණුම් (By Load)</span>
+          <div class="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-xs">
+            <div class="px-4 py-2.5 bg-amber-600 text-white font-bold text-xs uppercase">
+              <span><i class="fa-solid fa-truck-ramp-box mr-1.5"></i> එකතු වූ Loads History</span>
             </div>
-            <div id="load-perf-list" class="p-3 divide-y divide-slate-100 text-xs">
-              <p class="text-slate-400 py-4 text-center">No load data yet</p>
+            <div id="load-history-list" class="p-3 divide-y divide-slate-100 text-xs">
+              <p class="text-slate-400 py-4 text-center">No new loads added yet</p>
             </div>
           </div>
         </div>
@@ -324,7 +367,7 @@
                   <th class="p-2.5 text-center text-emerald-700">Total Sold</th>
                   <th class="p-2.5 text-center text-rose-700">Total Return</th>
                   <th class="p-2.5 text-right">Net Profit</th>
-                  <th class="p-2.5 text-center">Remaining Stock</th>
+                  <th class="p-2.5 text-center">Current Stock</th>
                 </tr>
               </thead>
               <tbody id="item-analytics-body" class="divide-y divide-slate-200"></tbody>
@@ -438,18 +481,106 @@
 
     let currentBillItems = [];
     let enteredBills = [];
+    let loadHistory = [];
+    let pendingLoadQtys = {}; // { productId: qtyToAdd }
     let autoBillSeq = 101;
-    let loadSeq = 1;
+    let loadCounter = 1;
     let viewMode = 'card';
 
     document.getElementById('bill-number').value = `BILL-${autoBillSeq}`;
 
-    function startNewLoad() {
-      loadSeq++;
-      const nextLoad = `LOAD-${String(loadSeq).padStart(2, '0')}`;
-      document.getElementById('current-load').value = nextLoad;
-      clearCurrentBill();
-      alert(`අලුත් Load එක ආරම්භ කළා: ${nextLoad}`);
+    // =========================================================
+    // NEW LOAD LOGIC: ADDS NEW LOAD QTY TO EXISTING STOCK
+    // =========================================================
+    function openNewLoadModal() {
+      pendingLoadQtys = {};
+      document.getElementById('load-ref-input').value = `LOAD-${String(++loadCounter).padStart(2, '0')}`;
+      document.getElementById('load-search-input').value = "";
+      renderNewLoadRows();
+      updateNewLoadSummary();
+      document.getElementById('new-load-modal').classList.remove('hidden');
+      document.getElementById('new-load-modal').classList.add('flex');
+    }
+
+    function closeNewLoadModal() {
+      document.getElementById('new-load-modal').classList.add('hidden');
+      document.getElementById('new-load-modal').classList.remove('flex');
+    }
+
+    function renderNewLoadRows() {
+      const q = (document.getElementById('load-search-input').value || '').toLowerCase();
+      const tbody = document.getElementById('new-load-rows');
+      const list = products.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q));
+
+      tbody.innerHTML = list.map(p => {
+        const addQty = pendingLoadQtys[p.id] || 0;
+        const nextStock = p.stock + addQty;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2">
+              <p class="font-bold text-slate-800">${p.name}</p>
+              <span class="text-[10px] text-slate-400 mono">${p.code}</span>
+            </td>
+            <td class="p-2 text-center mono font-bold text-slate-700">${p.stock}</td>
+            <td class="p-2 text-center">
+              <input type="number" min="0" value="${addQty || ''}" placeholder="0"
+                oninput="onChangeLoadQty(${p.id}, this.value)"
+                class="w-24 text-center border border-amber-300 bg-amber-50/50 rounded-lg py-1 text-xs font-extrabold text-amber-800 mono focus:outline-none focus:border-amber-500" />
+            </td>
+            <td class="p-2 text-center mono font-extrabold ${addQty > 0 ? 'text-emerald-700' : 'text-slate-500'}">
+              ${nextStock}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function onChangeLoadQty(productId, val) {
+      const num = Math.max(0, parseInt(val) || 0);
+      if (num > 0) {
+        pendingLoadQtys[productId] = num;
+      } else {
+        delete pendingLoadQtys[productId];
+      }
+      renderNewLoadRows();
+      updateNewLoadSummary();
+    }
+
+    function updateNewLoadSummary() {
+      const entries = Object.entries(pendingLoadQtys);
+      const totalAdded = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      document.getElementById('new-load-summary').textContent =
+        `${entries.length} items • +${totalAdded} total qty to add to stock`;
+    }
+
+    function applyNewLoadToStock() {
+      const entries = Object.entries(pendingLoadQtys).filter(([, qty]) => qty > 0);
+      if (entries.length === 0) {
+        alert("කරුණාකර අවම වශයෙන් එක් භාණ්ඩයකටවත් Load Qty එකක් ඇතුළත් කරන්න!");
+        return;
+      }
+
+      const loadRef = document.getElementById('load-ref-input').value.trim() || `LOAD-${loadCounter}`;
+      let totalAddedQty = 0;
+
+      entries.forEach(([idStr, addQty]) => {
+        const prod = products.find(p => p.id == idStr);
+        if (prod) {
+          prod.stock += addQty;
+          totalAddedQty += addQty;
+        }
+      });
+
+      loadHistory.unshift({
+        loadRef,
+        itemCount: entries.length,
+        totalAddedQty,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      closeNewLoadModal();
+      renderProducts();
+      alert(`${loadRef} සාර්ථකව Stock එකට එකතු කළා! (+${totalAddedQty} qty added)`);
     }
 
     function setViewMode(mode) {
@@ -726,7 +857,6 @@
         return;
       }
 
-      const loadName = document.getElementById('current-load').value.trim() || `LOAD-${String(loadSeq).padStart(2, '0')}`;
       const billNo = document.getElementById('bill-number').value.trim() || `BILL-${autoBillSeq}`;
       const shopName = document.getElementById('customer-name').value.trim() || "General Shop";
       const routeName = document.getElementById('route-name').value.trim() || "Main Route";
@@ -748,7 +878,6 @@
       const netBill = grossSold - totalReturn;
 
       enteredBills.push({
-        loadName,
         billNo,
         shopName,
         routeName,
@@ -760,7 +889,6 @@
       });
 
       document.getElementById('header-bill-count').textContent = enteredBills.length;
-      document.getElementById('done-load').textContent = loadName;
       document.getElementById('done-bill-no').textContent = billNo;
       document.getElementById('done-shop').textContent = `${shopName} (${routeName})`;
       document.getElementById('done-gross').textContent = `Rs. ${grossSold.toFixed(2)}`;
@@ -802,20 +930,10 @@
         };
       });
 
-      let loadStats = {};
-
       enteredBills.forEach(b => {
         totalGross += b.grossSold;
         totalReturns += b.totalReturn;
         totalNet += b.netBill;
-
-        const lKey = b.loadName || "LOAD-01";
-        if (!loadStats[lKey]) {
-          loadStats[lKey] = { bills: 0, netSales: 0, returns: 0 };
-        }
-        loadStats[lKey].bills += 1;
-        loadStats[lKey].netSales += b.netBill;
-        loadStats[lKey].returns += b.totalReturn;
 
         b.items.forEach(i => {
           if (itemStats[i.id]) {
@@ -859,16 +977,15 @@
           </div>
         `).join('');
 
-      const loadKeys = Object.keys(loadStats);
-      document.getElementById('load-perf-list').innerHTML = loadKeys.length === 0 
-        ? `<p class="text-slate-400 py-4 text-center">No load data yet</p>`
-        : loadKeys.map(l => `
+      document.getElementById('load-history-list').innerHTML = loadHistory.length === 0
+        ? `<p class="text-slate-400 py-4 text-center">No new loads added yet</p>`
+        : loadHistory.map(lh => `
           <div class="py-2 flex justify-between items-center">
             <div>
-              <p class="font-bold text-slate-800 mono">${l}</p>
-              <p class="text-[10px] text-slate-500">${loadStats[l].bills} Bills • Ret: Rs.${loadStats[l].returns.toFixed(0)}</p>
+              <p class="font-bold text-slate-800 mono">${lh.loadRef}</p>
+              <p class="text-[10px] text-slate-500">${lh.itemCount} items • ${lh.time}</p>
             </div>
-            <span class="font-extrabold text-cyan-800 mono">Rs.${loadStats[l].netSales.toFixed(2)}</span>
+            <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold mono">+${lh.totalAddedQty}</span>
           </div>
         `).join('');
 
@@ -884,7 +1001,7 @@
           <td class="p-2.5 text-center mono font-bold text-emerald-700">${i.soldQty}</td>
           <td class="p-2.5 text-center mono font-bold text-rose-600">${i.returnQty}</td>
           <td class="p-2.5 text-right mono font-bold ${i.netProfit >= 0 ? 'text-cyan-800' : 'text-rose-600'}">Rs. ${i.netProfit.toFixed(2)}</td>
-          <td class="p-2.5 text-center mono">${i.stock}</td>
+          <td class="p-2.5 text-center mono font-bold">${i.stock}</td>
         </tr>
       `).join('');
 
