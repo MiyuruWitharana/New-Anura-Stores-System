@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agency Daily Bill Entry & Decision Analytics</title>
+  <title>A.W Distributors Smart System - NEW ANURA STORES (pvt)Ltd.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -28,33 +28,27 @@
       background: #94a3b8;
       border-radius: 4px;
     }
-    /* Royal Agency Logo Pattern Background */
+    /* Clean Logo Placeholder Background */
     .agency-logo-bg {
-      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 70%, #020617 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
       position: relative;
       overflow: hidden;
-    }
-    .agency-logo-bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px);
-      background-size: 10px 10px;
     }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden select-none">
 
   <!-- TOP NAVIGATION BAR -->
-  <header class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between shadow-lg z-10 border-b border-slate-800">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg shadow-amber-500/20">
-        <i class="fa-solid fa-file-invoice-dollar"></i>
+  <header class="bg-slate-900 text-white px-5 py-2.5 flex items-center justify-between shadow-lg z-10 border-b border-slate-800">
+    <div class="flex items-center gap-3.5">
+      <!-- AW DISTRIBUTOR LOGO -->
+      <div class="h-12 px-2.5 rounded-xl bg-white flex items-center justify-center shadow-md border border-slate-200 shrink-0">
+        <img src="Add a subheading.png" alt="AW Distributor Logo" class="h-10 w-auto object-contain" />
       </div>
       <div>
         <h1 class="font-bold text-lg tracking-wide leading-tight">A.W Distributors Smart System</h1>
         <p class="text-xs text-slate-400">Daily Sales, Returns & Management Decision System</p>
-        <p class="text-xs text-slate-800">NEW ANURA STORES (pvt)Ltd.</p>
+        <p class="text-xs text-amber-300 font-semibold">NEW ANURA STORES (pvt)Ltd.</p>
       </div>
     </div>
 
@@ -62,17 +56,17 @@
       <!-- Bills Counter Pill -->
       <div class="bg-slate-800/90 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
         <span class="text-xs text-slate-400">Bills Today:</span>
-        <span id="header-bill-count" class="text-base font-extrabold text-amber-400 mono">0</span>
+        <span id="header-bill-count" class="text-base font-extrabold text-cyan-400 mono">0</span>
       </div>
 
       <!-- Add New Item Button -->
       <button onclick="openItemModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
-        <i class="fa-solid fa-plus-circle text-amber-400"></i>
+        <i class="fa-solid fa-plus-circle text-cyan-400"></i>
         <span>Add Item (<span id="total-item-count">0</span>)</span>
       </button>
 
       <!-- DECISION ANALYTICS BUTTON -->
-      <button onclick="openAnalyticsModal()" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-indigo-600/20">
+      <button onclick="openAnalyticsModal()" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-cyan-600/20">
         <i class="fa-solid fa-chart-pie"></i>
         <span>Agency Decision Insights</span>
       </button>
@@ -133,7 +127,7 @@
             id="search-input" 
             oninput="renderProducts()" 
             placeholder="Search Item (e.g. Marshmellows, Chacha, Tipi, Wafers, Jelly, Toffee, Pepermint)..." 
-            class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+            class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white transition"
           />
         </div>
 
@@ -158,18 +152,18 @@
     <div class="w-full lg:w-[42%] flex flex-col bg-white h-full shadow-xl">
       
       <!-- Bill Header Inputs -->
-      <div class="p-3.5 bg-amber-50/70 border-b border-amber-200 grid grid-cols-3 gap-2">
+      <div class="p-3.5 bg-cyan-50/70 border-b border-cyan-200 grid grid-cols-3 gap-2">
         <div>
           <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Bill Number *</label>
-          <input type="text" id="bill-number" placeholder="e.g. B-1045" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-bold mono bg-white focus:outline-none focus:border-amber-500" />
+          <input type="text" id="bill-number" placeholder="e.g. B-1045" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-bold mono bg-white focus:outline-none focus:border-cyan-500" />
         </div>
         <div>
           <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Shop / Customer</label>
-          <input type="text" id="customer-name" placeholder="e.g. Perera Stores" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-medium bg-white focus:outline-none focus:border-amber-500" />
+          <input type="text" id="customer-name" placeholder="e.g. Perera Stores" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-medium bg-white focus:outline-none focus:border-cyan-500" />
         </div>
         <div>
           <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Route / Rep</label>
-          <input type="text" id="route-name" placeholder="e.g. Deniyaya" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-medium bg-white focus:outline-none focus:border-amber-500" />
+          <input type="text" id="route-name" placeholder="e.g. Deniyaya" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-medium bg-white focus:outline-none focus:border-cyan-500" />
         </div>
       </div>
 
@@ -233,12 +227,16 @@
   <div id="analytics-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
     <div class="bg-white rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center">
-        <div>
-          <h2 class="font-bold text-lg flex items-center gap-2">
-            <i class="fa-solid fa-lightbulb text-amber-400"></i>
-            <span>Agency Management & Decision-Making Report</span>
-          </h2>
-          <p class="text-xs text-slate-400">Summary of all bills entered today for stock, route, and return decisions</p>
+        <div class="flex items-center gap-3">
+          <div class="h-10 px-2 rounded-lg bg-white flex items-center justify-center">
+            <img src="Add a subheading.png" alt="AW Distributor" class="h-8 w-auto object-contain" />
+          </div>
+          <div>
+            <h2 class="font-bold text-lg flex items-center gap-2">
+              <span>A.W Distributors Smart System • Decision Report</span>
+            </h2>
+            <p class="text-xs text-slate-400">NEW ANURA STORES (pvt)Ltd. • Stock, Route & Return Insights</p>
+          </div>
         </div>
         <button onclick="closeAnalyticsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
@@ -298,7 +296,7 @@
         <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
           <div class="px-4 py-3 bg-slate-800 text-white font-bold text-xs uppercase flex justify-between items-center">
             <span>Item-Wise Daily Sold vs Return Breakdown (සියලුම භාණ්ඩ වල විස්තරය)</span>
-            <span class="text-amber-400">Stock & Re-order Guide</span>
+            <span class="text-cyan-400">Stock & Re-order Guide</span>
           </div>
           <div class="overflow-x-auto max-h-64">
             <table class="w-full text-xs text-left border-collapse">
@@ -327,7 +325,7 @@
   <div id="item-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
     <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="px-5 py-3 bg-slate-900 text-white flex justify-between items-center">
-        <span id="item-modal-title" class="font-bold text-sm"><i class="fa-solid fa-box-open text-amber-400 mr-2"></i>Add New Agency Item</span>
+        <span id="item-modal-title" class="font-bold text-sm"><i class="fa-solid fa-box-open text-cyan-400 mr-2"></i>Add New Agency Item</span>
         <button onclick="closeItemModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <form onsubmit="saveItemForm(event)" class="p-5 space-y-3 text-sm">
@@ -352,14 +350,14 @@
             <input type="number" id="new-stock" required min="0" placeholder="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg mono" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Image Path / URL (Optional)</label>
-            <input type="text" id="new-image" placeholder="images/item.jpg" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Image File / URL (Optional)</label>
+            <input type="text" id="new-image" placeholder="item.jpg" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" />
           </div>
         </div>
-        <p class="text-[11px] text-slate-400">* Image එකක් නොදැම්මොත් ඉබේම Royal Agency Logo එක වැටේ.</p>
+        <p class="text-[11px] text-slate-400">* Image එකක් නොදැම්මොත් ඉබේම AW Distributor Logo එක වැටේ.</p>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-lg bg-slate-200 font-bold text-slate-700">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Save Item</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-bold">Save Item</button>
         </div>
       </form>
     </div>
@@ -369,41 +367,43 @@
   <!-- JAVASCRIPT LOGIC -->
   <!-- ========================================================= -->
   <script>
-    // 30 Agency Items matched with all uploaded images in ./images/
+    const DEFAULT_LOGO = "Add a subheading.png";
+
+    // 30 Agency Items using direct image files in the same folder as index.html
     let products = [
-      { id: 1, code: "ITM-01", name: "Marshmellows 50g", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
-      { id: 2, code: "ITM-02", name: "Marshmellows 80g", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
-      { id: 3, code: "ITM-03", name: "Marshmellows 200g", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
-      { id: 4, code: "ITM-04", name: "Marshmellows canister", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
-      { id: 5, code: "ITM-05", name: "Marshmellows Bottle", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
+      { id: 1, code: "ITM-01", name: "Marshmellows 50g", price: 0.00, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 2, code: "ITM-02", name: "Marshmellows 80g", price: 0.00, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 3, code: "ITM-03", name: "Marshmellows 200g", price: 0.00, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 4, code: "ITM-04", name: "Marshmellows canister", price: 0.00, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 5, code: "ITM-05", name: "Marshmellows Bottle", price: 0.00, stock: 100, image: "Marrchmellows.jfif" },
 
       { id: 6, code: "ITM-06", name: "Jigle wigle BBQ", price: 0.00, stock: 100, image: "" },
-      { id: 7, code: "ITM-07", name: "Jigle wigle chilli cheese", price: 0.00, stock: 100, image: "images/JigleWigle CHILLEESE.jfif" },
-      { id: 8, code: "ITM-08", name: "Jigle wigle Onion", price: 0.00, stock: 100, image: "images/JigleWigle OnIAn.jfif" },
-      { id: 9, code: "ITM-09", name: "Chacha 13g", price: 0.00, stock: 100, image: "images/chachaORI.jfif" },
-      { id: 10, code: "ITM-10", name: "Chacha 25g", price: 0.00, stock: 100, image: "images/chachaORI.jfif" },
-      { id: 11, code: "ITM-11", name: "Chacha 13g BBQ", price: 0.00, stock: 100, image: "images/chachaBBQ.jfif" },
-      { id: 12, code: "ITM-12", name: "Chacha 25g BBQ", price: 0.00, stock: 100, image: "images/chachaBBQ.jfif" },
-      { id: 13, code: "ITM-13", name: "Tipi chips Tomato", price: 0.00, stock: 100, image: "images/TipichipsTOMATTO.jpg" },
-      { id: 14, code: "ITM-14", name: "Tipi chips Cheese", price: 0.00, stock: 100, image: "images/TipichipsCHEECE.jpg" },
-      { id: 15, code: "ITM-15", name: "Tipi chips BBQ", price: 0.00, stock: 100, image: "images/TipichipsBBQ.jfif" },
+      { id: 7, code: "ITM-07", name: "Jigle wigle chilli cheese", price: 0.00, stock: 100, image: "JigleWigle CHILLEESE.jfif" },
+      { id: 8, code: "ITM-08", name: "Jigle wigle Onion", price: 0.00, stock: 100, image: "JigleWigle OnIAn.jfif" },
+      { id: 9, code: "ITM-09", name: "Chacha 13g", price: 0.00, stock: 100, image: "chachaORI.jfif" },
+      { id: 10, code: "ITM-10", name: "Chacha 25g", price: 0.00, stock: 100, image: "chachaORI.jfif" },
+      { id: 11, code: "ITM-11", name: "Chacha 13g BBQ", price: 0.00, stock: 100, image: "chachaBBQ.jfif" },
+      { id: 12, code: "ITM-12", name: "Chacha 25g BBQ", price: 0.00, stock: 100, image: "chachaBBQ.jfif" },
+      { id: 13, code: "ITM-13", name: "Tipi chips Tomato", price: 0.00, stock: 100, image: "TipichipsTOMATTO.jpg" },
+      { id: 14, code: "ITM-14", name: "Tipi chips Cheese", price: 0.00, stock: 100, image: "TipichipsCHEECE.jpg" },
+      { id: 15, code: "ITM-15", name: "Tipi chips BBQ", price: 0.00, stock: 100, image: "TipichipsBBQ.jfif" },
 
       { id: 16, code: "ITM-16", name: "Wafers (vanilla)", price: 0.00, stock: 100, image: "" },
-      { id: 17, code: "ITM-17", name: "Wafers (chocolate)", price: 0.00, stock: 100, image: "images/WafersCHOCALETE.jfif" },
+      { id: 17, code: "ITM-17", name: "Wafers (chocolate)", price: 0.00, stock: 100, image: "WafersCHOCALETE.jfif" },
       { id: 18, code: "ITM-18", name: "Wafers (strawberry)", price: 0.00, stock: 100, image: "" },
 
       { id: 19, code: "ITM-19", name: "Fruit jelly pouch 75g", price: 0.00, stock: 100, image: "" },
       { id: 20, code: "ITM-20", name: "Fruit jelly pouch 125g", price: 0.00, stock: 100, image: "" },
-      { id: 21, code: "ITM-21", name: "Fruit jelly Bottle", price: 0.00, stock: 100, image: "images/GLUCO RASA BOTTLE.jfif" },
+      { id: 21, code: "ITM-21", name: "Fruit jelly Bottle", price: 0.00, stock: 100, image: "GLUCO RASA BOTTLE.jfif" },
 
       { id: 22, code: "ITM-22", name: "Toffee (Tamarind)", price: 0.00, stock: 100, image: "" },
       { id: 23, code: "ITM-23", name: "Toffee (Cool Mint)", price: 0.00, stock: 100, image: "" },
       { id: 24, code: "ITM-24", name: "Toffee (Cola candy)", price: 0.00, stock: 100, image: "" },
 
-      { id: 25, code: "ITM-25", name: "Pepermint (Box 48)", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
-      { id: 26, code: "ITM-26", name: "Pepermint (Box 96)", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
-      { id: 27, code: "ITM-27", name: "Pepermint (Canister)", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
-      { id: 28, code: "ITM-28", name: "Pepermint Bottle", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
+      { id: 25, code: "ITM-25", name: "Pepermint (Box 48)", price: 0.00, stock: 100, image: "PEPARMInT.jfif" },
+      { id: 26, code: "ITM-26", name: "Pepermint (Box 96)", price: 0.00, stock: 100, image: "PEPARMInT.jfif" },
+      { id: 27, code: "ITM-27", name: "Pepermint (Canister)", price: 0.00, stock: 100, image: "PEPARMInT.jfif" },
+      { id: 28, code: "ITM-28", name: "Pepermint Bottle", price: 0.00, stock: 100, image: "PEPARMInT.jfif" },
       { id: 29, code: "ITM-29", name: "Fruit Tablet Bottle", price: 0.00, stock: 100, image: "" },
       { id: 30, code: "ITM-30", name: "Strawberry Tablet Bottle", price: 0.00, stock: 100, image: "" }
     ];
@@ -429,48 +429,36 @@
       renderProducts();
     }
 
-    // Small Thumbnail for List View
+    // Small Thumbnail for List View (Uses AW Distributor Logo if no item photo)
     function getListThumbnail(p) {
       if (p.image && p.image.trim() !== "") {
         return `
-          <div class="w-9 h-9 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full agency-logo-bg flex items-center justify-center text-amber-400 text-xs\\'><i class=\\'fa-solid fa-boxes-stacked\\'></i></div>'" />
+          <div class="w-9 h-9 rounded-lg overflow-hidden bg-white border border-slate-200 shrink-0 p-0.5">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-contain" onerror="this.src='${DEFAULT_LOGO}'" />
           </div>
         `;
       }
       return `
-        <div class="w-9 h-9 rounded-lg agency-logo-bg flex items-center justify-center text-amber-400 shrink-0 border border-slate-700">
-          <i class="fa-solid fa-boxes-stacked text-xs"></i>
+        <div class="w-9 h-9 rounded-lg agency-logo-bg flex items-center justify-center shrink-0 border border-cyan-200 p-0.5">
+          <img src="${DEFAULT_LOGO}" alt="AW Distributor" class="w-full h-full object-contain" />
         </div>
       `;
     }
 
-    // Rich Top Banner Image or Royal Agency Logo for Cards
+    // Top Banner Image or AW Distributor Logo for Cards
     function getCardTopMedia(p) {
-      const logoFallback = `
-        <div class="w-full h-full agency-logo-bg flex flex-col items-center justify-center relative">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400/20 to-orange-500/10 border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-inner z-10">
-            <i class="fa-solid fa-boxes-stacked text-sm"></i>
-          </div>
-          <span class="text-[8px] font-extrabold tracking-[0.2em] text-amber-400/90 mt-1 z-10">NEW ANURA</span>
-          <span class="text-[7px] font-semibold tracking-widest text-slate-400 uppercase z-10">AGENCY</span>
-        </div>
-      `;
-
       if (p.image && p.image.trim() !== "") {
         return `
           <div class="h-20 w-full bg-white relative overflow-hidden">
-            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div style="display:none;" class="w-full h-full agency-logo-bg flex-col items-center justify-center relative">
-              <div class="w-9 h-9 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 z-10">
-                <i class="fa-solid fa-boxes-stacked text-sm"></i>
-              </div>
-              <span class="text-[8px] font-extrabold tracking-[0.2em] text-amber-400 mt-1 z-10">NEW ANURA</span>
-            </div>
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300" onerror="this.src='${DEFAULT_LOGO}'; this.classList.add('p-2.5');" />
           </div>
         `;
       } else {
-        return `<div class="h-20 w-full relative overflow-hidden">${logoFallback}</div>`;
+        return `
+          <div class="h-20 w-full agency-logo-bg relative overflow-hidden flex items-center justify-center p-2.5">
+            <img src="${DEFAULT_LOGO}" alt="AW Distributor" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" />
+          </div>
+        `;
       }
     }
 
@@ -506,7 +494,7 @@
 
         filtered.forEach(p => {
           html += `
-            <tr onclick="addItemToBill(${p.id})" class="hover:bg-amber-50 cursor-pointer transition">
+            <tr onclick="addItemToBill(${p.id})" class="hover:bg-cyan-50 cursor-pointer transition">
               <td class="py-2 px-3 flex items-center gap-2.5">
                 ${getListThumbnail(p)}
                 <div>
@@ -522,7 +510,7 @@
                 <button onclick="event.stopPropagation(); openEditItemModal(${p.id})" title="Edit Price/Stock" class="bg-slate-200 hover:bg-slate-300 text-slate-700 w-7 h-7 rounded-lg text-xs">
                   <i class="fa-solid fa-pen"></i>
                 </button>
-                <button class="bg-amber-500 hover:bg-amber-600 text-white w-7 h-7 rounded-lg text-xs shadow-xs">
+                <button class="bg-cyan-600 hover:bg-cyan-700 text-white w-7 h-7 rounded-lg text-xs shadow-xs">
                   <i class="fa-solid fa-plus"></i>
                 </button>
               </td>
@@ -537,22 +525,22 @@
         let html = `<div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">`;
         filtered.forEach(p => {
           const inCart = currentBillItems.find(i => i.id === p.id);
-          const activeRing = inCart ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/20' : 'border-slate-200/90 bg-white';
+          const activeRing = inCart ? 'ring-2 ring-cyan-500 border-cyan-500 bg-cyan-50/20' : 'border-slate-200/90 bg-white';
           const selectedBadge = inCart 
-            ? `<span class="absolute bottom-1.5 right-1.5 z-20 bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-md mono">In Bill: ${inCart.soldQty}</span>` 
+            ? `<span class="absolute bottom-1.5 right-1.5 z-20 bg-cyan-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-md mono">In Bill: ${inCart.soldQty}</span>` 
             : '';
 
           html += `
-            <div onclick="addItemToBill(${p.id})" class="${activeRing} rounded-2xl border shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-amber-400 cursor-pointer transition-all duration-200 overflow-hidden flex flex-col justify-between group relative">
+            <div onclick="addItemToBill(${p.id})" class="${activeRing} rounded-2xl border shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-cyan-400 cursor-pointer transition-all duration-200 overflow-hidden flex flex-col justify-between group relative">
               
-              <!-- Top Image / Royal Logo Banner -->
+              <!-- Top Image / AW Distributor Logo Banner -->
               <div class="relative border-b border-slate-100">
                 ${selectedBadge}
-                <span class="absolute top-1.5 left-1.5 z-20 bg-slate-950/75 backdrop-blur-xs text-amber-300 text-[9px] font-bold px-1.5 py-0.5 rounded-md mono border border-white/10">
+                <span class="absolute top-1.5 left-1.5 z-20 bg-slate-900/80 backdrop-blur-xs text-cyan-300 text-[9px] font-bold px-1.5 py-0.5 rounded-md mono border border-white/10">
                   ${p.code}
                 </span>
                 <!-- Edit Price/Stock Quick Button -->
-                <button onclick="event.stopPropagation(); openEditItemModal(${p.id})" title="Edit Price / Stock" class="absolute top-1.5 right-1.5 z-20 w-6 h-6 rounded-md bg-slate-900/75 hover:bg-amber-500 text-slate-300 hover:text-slate-950 flex items-center justify-center text-[10px] border border-white/10 transition">
+                <button onclick="event.stopPropagation(); openEditItemModal(${p.id})" title="Edit Price / Stock" class="absolute top-1.5 right-1.5 z-20 w-6 h-6 rounded-md bg-slate-900/75 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center text-[10px] border border-white/10 transition">
                   <i class="fa-solid fa-pen"></i>
                 </button>
                 ${getCardTopMedia(p)}
@@ -561,7 +549,7 @@
               <!-- Card Details Body -->
               <div class="p-2.5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug group-hover:text-amber-700 transition">
+                  <h3 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug group-hover:text-cyan-700 transition">
                     ${p.name}
                   </h3>
                 </div>
@@ -576,7 +564,7 @@
                     </span>
                   </div>
 
-                  <button class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-gradient-to-br group-hover:from-amber-500 group-hover:to-orange-600 group-hover:text-white flex items-center justify-center text-xs shadow-2xs transition-all">
+                  <button class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white flex items-center justify-center text-xs shadow-2xs transition-all">
                     <i class="fa-solid fa-plus"></i>
                   </button>
                 </div>
@@ -881,7 +869,7 @@
     // Open Add New Item Modal
     function openItemModal() {
       document.getElementById('edit-item-id').value = "";
-      document.getElementById('item-modal-title').innerHTML = `<i class="fa-solid fa-box-open text-amber-400 mr-2"></i>Add New Agency Item`;
+      document.getElementById('item-modal-title').innerHTML = `<i class="fa-solid fa-box-open text-cyan-400 mr-2"></i>Add New Agency Item`;
       document.getElementById('new-code').value = `ITM-${String(products.length + 1).padStart(2, '0')}`;
       document.getElementById('new-name').value = "";
       document.getElementById('new-price').value = "";
@@ -896,7 +884,7 @@
       const p = products.find(item => item.id === id);
       if (!p) return;
       document.getElementById('edit-item-id').value = p.id;
-      document.getElementById('item-modal-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400 mr-2"></i>Edit Item (${p.code})`;
+      document.getElementById('item-modal-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-cyan-400 mr-2"></i>Edit Item (${p.code})`;
       document.getElementById('new-code').value = p.code;
       document.getElementById('new-name').value = p.name;
       document.getElementById('new-price').value = p.price;
