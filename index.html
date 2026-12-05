@@ -51,10 +51,19 @@
       </div>
     </div>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5 flex-wrap">
+      <!-- Current Load Selector & New Load Button -->
+      <div class="bg-slate-800 border border-cyan-500/40 px-3 py-1.5 rounded-xl flex items-center gap-2">
+        <span class="text-[11px] text-cyan-300 font-bold uppercase">Load:</span>
+        <input type="text" id="current-load" value="LOAD-01" class="w-24 bg-slate-900 text-white text-xs font-extrabold mono px-2 py-1 rounded border border-slate-700 focus:outline-none focus:border-cyan-400" />
+        <button onclick="startNewLoad()" title="Start Next Load" class="bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg transition">
+          + New Load
+        </button>
+      </div>
+
       <!-- Bills Counter Pill -->
       <div class="bg-slate-800/90 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
-        <span class="text-xs text-slate-400">Bills Today:</span>
+        <span class="text-xs text-slate-400">Bills:</span>
         <span id="header-bill-count" class="text-base font-extrabold text-cyan-400 mono">0</span>
       </div>
 
@@ -83,6 +92,10 @@
         <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mt-0.5">Bill Entry Completed & Recorded</p>
       </div>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm space-y-1.5 text-left">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Load:</span>
+          <span id="done-load" class="font-bold mono text-cyan-700"></span>
+        </div>
         <div class="flex justify-between">
           <span class="text-slate-500">Bill No:</span>
           <span id="done-bill-no" class="font-bold mono text-slate-900"></span>
@@ -224,7 +237,7 @@
   <!-- MODAL 1: AGENCY DECISION-MAKING ANALYTICS DASHBOARD -->
   <!-- ========================================================= -->
   <div id="analytics-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-6xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+    <div class="bg-white rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       <div class="px-6 py-4 bg-slate-900 text-white flex justify-between items-center">
         <div class="flex items-center gap-3">
           <div class="h-10 px-2 rounded-lg bg-white flex items-center justify-center">
@@ -232,9 +245,9 @@
           </div>
           <div>
             <h2 class="font-bold text-lg flex items-center gap-2">
-              <span>A.W Distributors Smart System • Decision & Profit Report</span>
+              <span>A.W Distributors Smart System • Decision Report</span>
             </h2>
-            <p class="text-xs text-slate-400">NEW ANURA STORES (pvt)Ltd. • Sales, Profit, Pack Conversion & Return Insights</p>
+            <p class="text-xs text-slate-400">NEW ANURA STORES (pvt)Ltd. • Load, Sales, Profit & Return Summary</p>
           </div>
         </div>
         <button onclick="closeAnalyticsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -252,7 +265,7 @@
             <p id="kpi-net-sales" class="text-xl font-extrabold text-emerald-700 mono mt-1">Rs. 0.00</p>
           </div>
           <div class="bg-white p-3.5 rounded-xl border border-cyan-200 shadow-xs">
-            <p class="text-[11px] font-bold text-cyan-700 uppercase">Est. Net Profit</p>
+            <p class="text-[11px] font-bold text-cyan-700 uppercase">Net Profit</p>
             <p id="kpi-net-profit" class="text-xl font-extrabold text-cyan-700 mono mt-1">Rs. 0.00</p>
           </div>
           <div class="bg-white p-3.5 rounded-xl border border-rose-200 shadow-xs">
@@ -268,7 +281,7 @@
         <!-- Decision Insights Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-white rounded-xl border border-emerald-200 overflow-hidden shadow-xs">
-            <div class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-xs uppercase flex items-center justify-between">
+            <div class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-xs uppercase">
               <span><i class="fa-solid fa-arrow-trend-up mr-1.5"></i> වැඩියෙන්ම විකිණුණු භාණ්ඩ (Top Sold)</span>
             </div>
             <div id="top-sold-list" class="p-3 divide-y divide-slate-100 text-xs">
@@ -277,7 +290,7 @@
           </div>
 
           <div class="bg-white rounded-xl border border-rose-200 overflow-hidden shadow-xs">
-            <div class="px-4 py-2.5 bg-rose-600 text-white font-bold text-xs uppercase flex items-center justify-between">
+            <div class="px-4 py-2.5 bg-rose-600 text-white font-bold text-xs uppercase">
               <span><i class="fa-solid fa-rotate-left mr-1.5"></i> වැඩියෙන්ම Return වූ භාණ්ඩ</span>
             </div>
             <div id="top-return-list" class="p-3 divide-y divide-slate-100 text-xs">
@@ -285,33 +298,33 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-xl border border-indigo-200 overflow-hidden shadow-xs">
-            <div class="px-4 py-2.5 bg-indigo-600 text-white font-bold text-xs uppercase flex items-center justify-between">
-              <span><i class="fa-solid fa-route mr-1.5"></i> Route අනුව විකුණුම් (By Route)</span>
+          <div class="bg-white rounded-xl border border-cyan-200 overflow-hidden shadow-xs">
+            <div class="px-4 py-2.5 bg-cyan-700 text-white font-bold text-xs uppercase">
+              <span><i class="fa-solid fa-truck-loading mr-1.5"></i> Load අනුව විකුණුම් (By Load)</span>
             </div>
-            <div id="route-perf-list" class="p-3 divide-y divide-slate-100 text-xs">
-              <p class="text-slate-400 py-4 text-center">No route data yet</p>
+            <div id="load-perf-list" class="p-3 divide-y divide-slate-100 text-xs">
+              <p class="text-slate-400 py-4 text-center">No load data yet</p>
             </div>
           </div>
         </div>
 
-        <!-- Complete Item-Wise Movement & Pack Formation Table -->
+        <!-- Complete Item-Wise Movement Table -->
         <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
           <div class="px-4 py-3 bg-slate-800 text-white font-bold text-xs uppercase flex justify-between items-center">
-            <span>Item-Wise Sold, Profit & Pack/Case Breakdown</span>
-            <span class="text-cyan-400">Cost • Sell • Profit • Cases & Boxes</span>
+            <span>Item-Wise Sold vs Return Breakdown</span>
+            <span class="text-cyan-400">Stock & Profit Guide</span>
           </div>
-          <div class="overflow-x-auto max-h-72">
+          <div class="overflow-x-auto max-h-64">
             <table class="w-full text-xs text-left border-collapse">
               <thead class="bg-slate-100 text-slate-600 border-b border-slate-300 sticky top-0">
                 <tr>
                   <th class="p-2.5">Code</th>
                   <th class="p-2.5">Item Name</th>
                   <th class="p-2.5 text-right">Cost / Sell</th>
-                  <th class="p-2.5 text-center text-emerald-700">Sold / Ret</th>
-                  <th class="p-2.5 text-center text-indigo-700">Item Qty Cases & Boxes</th>
-                  <th class="p-2.5 text-right text-cyan-800">Net Profit</th>
-                  <th class="p-2.5 text-center">Status</th>
+                  <th class="p-2.5 text-center text-emerald-700">Total Sold</th>
+                  <th class="p-2.5 text-center text-rose-700">Total Return</th>
+                  <th class="p-2.5 text-right">Net Profit</th>
+                  <th class="p-2.5 text-center">Remaining Stock</th>
                 </tr>
               </thead>
               <tbody id="item-analytics-body" class="divide-y divide-slate-200"></tbody>
@@ -323,15 +336,15 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: ADD / EDIT ITEM MODAL (INSTANT CASE & BOX/PACK CALC) -->
+  <!-- MODAL 2: SIMPLE ADD / EDIT ITEM MODAL -->
   <!-- ========================================================= -->
   <div id="item-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="px-5 py-3 bg-slate-900 text-white flex justify-between items-center">
         <span id="item-modal-title" class="font-bold text-sm"><i class="fa-solid fa-box-open text-cyan-400 mr-2"></i>Add New Agency Item</span>
         <button onclick="closeItemModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <form onsubmit="saveItemForm(event)" class="p-5 space-y-3 text-sm max-h-[85vh] overflow-y-auto">
+      <form onsubmit="saveItemForm(event)" class="p-5 space-y-3 text-sm">
         <input type="hidden" id="edit-item-id" value="" />
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -339,12 +352,8 @@
             <input type="text" id="new-code" required class="w-full px-3 py-2 border border-slate-300 rounded-lg mono" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Box / Bundle / Wal Name</label>
-            <select id="new-pack-type" onchange="updateItemCalculators()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs font-semibold">
-              <option value="Box">Box (පෙට්ටිය)</option>
-              <option value="Bundle">Bundle (බණ්ඩලය)</option>
-              <option value="Wal">Wal (වෑල)</option>
-            </select>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Stock Qty *</label>
+            <input type="number" id="new-stock" required min="0" placeholder="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg mono" />
           </div>
         </div>
 
@@ -353,55 +362,20 @@
           <input type="text" id="new-name" required placeholder="e.g. Marshmellows 50g" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
 
-        <!-- Cost Price & Selling Price -->
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-amber-700 mb-1">ගත්තු මිල (Cost Price Rs.) *</label>
-            <input type="number" id="new-cost" oninput="updateItemCalculators()" required min="0" step="0.01" placeholder="0.00" class="w-full px-3 py-2 border border-amber-300 bg-amber-50/40 rounded-lg mono font-bold" />
+            <input type="number" id="new-cost" oninput="updateProfitPreview()" required min="0" step="0.01" placeholder="0.00" class="w-full px-3 py-2 border border-amber-300 bg-amber-50/40 rounded-lg mono font-bold" />
           </div>
           <div>
             <label class="block text-xs font-bold text-emerald-700 mb-1">විකුණන මිල (Selling Price Rs.) *</label>
-            <input type="number" id="new-price" oninput="updateItemCalculators()" required min="0" step="0.01" placeholder="0.00" class="w-full px-3 py-2 border border-emerald-300 bg-emerald-50/40 rounded-lg mono font-bold" />
+            <input type="number" id="new-price" oninput="updateProfitPreview()" required min="0" step="0.01" placeholder="0.00" class="w-full px-3 py-2 border border-emerald-300 bg-emerald-50/40 rounded-lg mono font-bold" />
           </div>
         </div>
 
-        <!-- Live Unit Profit Preview -->
         <div class="px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 flex justify-between items-center text-xs">
           <span class="text-slate-600 font-semibold">ඒකකයක ලාභය (Profit / Unit):</span>
           <span id="preview-profit-val" class="font-extrabold mono text-slate-800">Rs. 0.00</span>
-        </div>
-
-        <!-- Item Qty, Case Size & Box/Bundle/Wal Size -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-bold text-cyan-800 mb-1">Item Qty (ප්‍රමාණය) *</label>
-            <input type="number" id="new-stock" oninput="updateItemCalculators()" required min="0" placeholder="100" class="w-full px-2.5 py-2 border border-cyan-300 bg-cyan-50/40 rounded-lg mono text-xs font-bold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-indigo-700 mb-1">1 Case = Qty *</label>
-            <input type="number" id="new-case-size" oninput="updateItemCalculators()" required min="1" placeholder="48" class="w-full px-2.5 py-2 border border-indigo-300 bg-indigo-50/40 rounded-lg mono text-xs font-bold" />
-          </div>
-          <div>
-            <label id="lbl-pack-size" class="block text-[11px] font-bold text-purple-700 mb-1">1 Box = Qty *</label>
-            <input type="number" id="new-pack-size" oninput="updateItemCalculators()" required min="1" placeholder="12" class="w-full px-2.5 py-2 border border-purple-300 bg-purple-50/40 rounded-lg mono text-xs font-bold" />
-          </div>
-        </div>
-
-        <!-- INSTANT CASE & BOX BREAKDOWN BOX WHEN ADDING ITEM -->
-        <div class="p-3 rounded-xl bg-gradient-to-r from-indigo-50 via-purple-50 to-cyan-50 border border-indigo-200 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold text-indigo-950 uppercase tracking-wide">
-              <i class="fa-solid fa-calculator text-indigo-600 mr-1"></i>
-              ඇතුළත් කරන Qty එකෙන් හැදෙන Case & Box ගණන:
-            </span>
-            <span id="calc-total-qty-badge" class="text-[11px] font-bold mono bg-white px-2 py-0.5 rounded border border-indigo-200 text-slate-700">0 pcs</span>
-          </div>
-          <div id="item-pack-breakdown-text" class="text-xs font-bold text-slate-800 mono leading-relaxed">
-            0 Case • 0 Box • 0 Loose pcs
-          </div>
-          <p id="item-pack-breakdown-detail" class="text-[11px] text-slate-600">
-            1 Case එකකට ඇති ගණන සහ 1 Box/Bundle/Wal එකකට ඇති ගණන අනුව ගණනය වේ.
-          </p>
         </div>
 
         <div>
@@ -424,97 +398,58 @@
   <script>
     const DEFAULT_LOGO = "Add a subheading.png";
 
-    // 30 Agency Items with costPrice, price (selling), stock (item qty), caseSize, packType & packSize
     let products = [
-      { id: 1, code: "ITM-01", name: "Marshmellows 50g", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "Marrchmellows.jfif" },
-      { id: 2, code: "ITM-02", name: "Marshmellows 80g", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "Marrchmellows.jfif" },
-      { id: 3, code: "ITM-03", name: "Marshmellows 200g", costPrice: 0, price: 0, stock: 100, caseSize: 24, packType: "Box", packSize: 12, image: "Marrchmellows.jfif" },
-      { id: 4, code: "ITM-04", name: "Marshmellows canister", costPrice: 0, price: 0, stock: 100, caseSize: 24, packType: "Box", packSize: 12, image: "Marrchmellows.jfif" },
-      { id: 5, code: "ITM-05", name: "Marshmellows Bottle", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "Marrchmellows.jfif" },
+      { id: 1, code: "ITM-01", name: "Marshmellows 50g", costPrice: 0, price: 0, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 2, code: "ITM-02", name: "Marshmellows 80g", costPrice: 0, price: 0, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 3, code: "ITM-03", name: "Marshmellows 200g", costPrice: 0, price: 0, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 4, code: "ITM-04", name: "Marshmellows canister", costPrice: 0, price: 0, stock: 100, image: "Marrchmellows.jfif" },
+      { id: 5, code: "ITM-05", name: "Marshmellows Bottle", costPrice: 0, price: 0, stock: 100, image: "Marrchmellows.jfif" },
 
-      { id: 6, code: "ITM-06", name: "Jigle wigle BBQ", costPrice: 0, price: 0, stock: 100, caseSize: 60, packType: "Wal", packSize: 20, image: "" },
-      { id: 7, code: "ITM-07", name: "Jigle wigle chilli cheese", costPrice: 0, price: 0, stock: 100, caseSize: 60, packType: "Wal", packSize: 20, image: "JigleWigle CHILLEESE.jfif" },
-      { id: 8, code: "ITM-08", name: "Jigle wigle Onion", costPrice: 0, price: 0, stock: 100, caseSize: 60, packType: "Wal", packSize: 20, image: "JigleWigle OnIAn.jfif" },
-      { id: 9, code: "ITM-09", name: "Chacha 13g", costPrice: 0, price: 0, stock: 100, caseSize: 72, packType: "Wal", packSize: 24, image: "chachaORI.jfif" },
-      { id: 10, code: "ITM-10", name: "Chacha 25g", costPrice: 0, price: 0, stock: 100, caseSize: 72, packType: "Wal", packSize: 24, image: "chachaORI.jfif" },
-      { id: 11, code: "ITM-11", name: "Chacha 13g BBQ", costPrice: 0, price: 0, stock: 100, caseSize: 72, packType: "Wal", packSize: 24, image: "chachaBBQ.jfif" },
-      { id: 12, code: "ITM-12", name: "Chacha 25g BBQ", costPrice: 0, price: 0, stock: 100, caseSize: 72, packType: "Wal", packSize: 24, image: "chachaBBQ.jfif" },
-      { id: 13, code: "ITM-13", name: "Tipi chips Tomato", costPrice: 0, price: 0, stock: 100, caseSize: 60, packType: "Wal", packSize: 20, image: "TipichipsTOMATTO.jpg" },
-      { id: 14, code: "ITM-14", name: "Tipi chips Cheese", costPrice: 0, price: 0, stock: 100, caseSize: 60, packType: "Wal", packSize: 20, image: "TipichipsCHEECE.jpg" },
-      { id: 15, code: "ITM-15", name: "Tipi chips BBQ", costPrice: 0, price: 0, stock: 100, caseSize: 60, packType: "Wal", packSize: 20, image: "TipichipsBBQ.jfif" },
+      { id: 6, code: "ITM-06", name: "Jigle wigle BBQ", costPrice: 0, price: 0, stock: 100, image: "" },
+      { id: 7, code: "ITM-07", name: "Jigle wigle chilli cheese", costPrice: 0, price: 0, stock: 100, image: "JigleWigle CHILLEESE.jfif" },
+      { id: 8, code: "ITM-08", name: "Jigle wigle Onion", costPrice: 0, price: 0, stock: 100, image: "JigleWigle OnIAn.jfif" },
+      { id: 9, code: "ITM-09", name: "Chacha 13g", costPrice: 0, price: 0, stock: 100, image: "chachaORI.jfif" },
+      { id: 10, code: "ITM-10", name: "Chacha 25g", costPrice: 0, price: 0, stock: 100, image: "chachaORI.jfif" },
+      { id: 11, code: "ITM-11", name: "Chacha 13g BBQ", costPrice: 0, price: 0, stock: 100, image: "chachaBBQ.jfif" },
+      { id: 12, code: "ITM-12", name: "Chacha 25g BBQ", costPrice: 0, price: 0, stock: 100, image: "chachaBBQ.jfif" },
+      { id: 13, code: "ITM-13", name: "Tipi chips Tomato", costPrice: 0, price: 0, stock: 100, image: "TipichipsTOMATTO.jpg" },
+      { id: 14, code: "ITM-14", name: "Tipi chips Cheese", costPrice: 0, price: 0, stock: 100, image: "TipichipsCHEECE.jpg" },
+      { id: 15, code: "ITM-15", name: "Tipi chips BBQ", costPrice: 0, price: 0, stock: 100, image: "TipichipsBBQ.jfif" },
 
-      { id: 16, code: "ITM-16", name: "Wafers (vanilla)", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "" },
-      { id: 17, code: "ITM-17", name: "Wafers (chocolate)", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "WafersCHOCALETE.jfif" },
-      { id: 18, code: "ITM-18", name: "Wafers (strawberry)", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "" },
+      { id: 16, code: "ITM-16", name: "Wafers (vanilla)", costPrice: 0, price: 0, stock: 100, image: "" },
+      { id: 17, code: "ITM-17", name: "Wafers (chocolate)", costPrice: 0, price: 0, stock: 100, image: "WafersCHOCALETE.jfif" },
+      { id: 18, code: "ITM-18", name: "Wafers (strawberry)", costPrice: 0, price: 0, stock: 100, image: "" },
 
-      { id: 19, code: "ITM-19", name: "Fruit jelly pouch 75g", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Bundle", packSize: 24, image: "" },
-      { id: 20, code: "ITM-20", name: "Fruit jelly pouch 125g", costPrice: 0, price: 0, stock: 100, caseSize: 24, packType: "Bundle", packSize: 12, image: "" },
-      { id: 21, code: "ITM-21", name: "Fruit jelly Bottle", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "GLUCO RASA BOTTLE.jfif" },
+      { id: 19, code: "ITM-19", name: "Fruit jelly pouch 75g", costPrice: 0, price: 0, stock: 100, image: "" },
+      { id: 20, code: "ITM-20", name: "Fruit jelly pouch 125g", costPrice: 0, price: 0, stock: 100, image: "" },
+      { id: 21, code: "ITM-21", name: "Fruit jelly Bottle", costPrice: 0, price: 0, stock: 100, image: "GLUCO RASA BOTTLE.jfif" },
 
-      { id: 22, code: "ITM-22", name: "Toffee (Tamarind)", costPrice: 0, price: 0, stock: 100, caseSize: 100, packType: "Bundle", packSize: 50, image: "" },
-      { id: 23, code: "ITM-23", name: "Toffee (Cool Mint)", costPrice: 0, price: 0, stock: 100, caseSize: 100, packType: "Bundle", packSize: 50, image: "" },
-      { id: 24, code: "ITM-24", name: "Toffee (Cola candy)", costPrice: 0, price: 0, stock: 100, caseSize: 100, packType: "Bundle", packSize: 50, image: "" },
+      { id: 22, code: "ITM-22", name: "Toffee (Tamarind)", costPrice: 0, price: 0, stock: 100, image: "" },
+      { id: 23, code: "ITM-23", name: "Toffee (Cool Mint)", costPrice: 0, price: 0, stock: 100, image: "" },
+      { id: 24, code: "ITM-24", name: "Toffee (Cola candy)", costPrice: 0, price: 0, stock: 100, image: "" },
 
-      { id: 25, code: "ITM-25", name: "Pepermint (Box 48)", costPrice: 0, price: 0, stock: 100, caseSize: 96, packType: "Box", packSize: 48, image: "PEPARMInT.jfif" },
-      { id: 26, code: "ITM-26", name: "Pepermint (Box 96)", costPrice: 0, price: 0, stock: 100, caseSize: 192, packType: "Box", packSize: 96, image: "PEPARMInT.jfif" },
-      { id: 27, code: "ITM-27", name: "Pepermint (Canister)", costPrice: 0, price: 0, stock: 100, caseSize: 24, packType: "Box", packSize: 12, image: "PEPARMInT.jfif" },
-      { id: 28, code: "ITM-28", name: "Pepermint Bottle", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "PEPARMInT.jfif" },
-      { id: 29, code: "ITM-29", name: "Fruit Tablet Bottle", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "" },
-      { id: 30, code: "ITM-30", name: "Strawberry Tablet Bottle", costPrice: 0, price: 0, stock: 100, caseSize: 48, packType: "Box", packSize: 24, image: "" }
+      { id: 25, code: "ITM-25", name: "Pepermint (Box 48)", costPrice: 0, price: 0, stock: 100, image: "PEPARMInT.jfif" },
+      { id: 26, code: "ITM-26", name: "Pepermint (Box 96)", costPrice: 0, price: 0, stock: 100, image: "PEPARMInT.jfif" },
+      { id: 27, code: "ITM-27", name: "Pepermint (Canister)", costPrice: 0, price: 0, stock: 100, image: "PEPARMInT.jfif" },
+      { id: 28, code: "ITM-28", name: "Pepermint Bottle", costPrice: 0, price: 0, stock: 100, image: "PEPARMInT.jfif" },
+      { id: 29, code: "ITM-29", name: "Fruit Tablet Bottle", costPrice: 0, price: 0, stock: 100, image: "" },
+      { id: 30, code: "ITM-30", name: "Strawberry Tablet Bottle", costPrice: 0, price: 0, stock: 100, image: "" }
     ];
 
     let currentBillItems = [];
     let enteredBills = [];
     let autoBillSeq = 101;
+    let loadSeq = 1;
     let viewMode = 'card';
 
     document.getElementById('bill-number').value = `BILL-${autoBillSeq}`;
 
-    // Calculate Cases & Box/Bundle/Wal from a given Qty
-    function calculateCaseAndBox(qty, caseSize, packSize, packType = "Box") {
-      const totalQty = Math.max(0, parseInt(qty) || 0);
-      const cSize = Math.max(1, parseInt(caseSize) || 1);
-      const bSize = Math.max(1, parseInt(packSize) || 1);
-
-      // Priority breakdown: Cases first, then Boxes/Bundles/Wals from remainder, then loose pcs
-      const cases = Math.floor(totalQty / cSize);
-      const afterCases = totalQty % cSize;
-      const boxes = Math.floor(afterCases / bSize);
-      const loose = afterCases % bSize;
-
-      // Also show standalone boxes if caseSize is not used or as reference
-      const standaloneBoxes = Math.floor(totalQty / bSize);
-      const standaloneLoose = totalQty % bSize;
-
-      const parts = [];
-      if (cases > 0) parts.push(`${cases} Case`);
-      if (boxes > 0) parts.push(`${boxes} ${packType}`);
-      if (loose > 0 || parts.length === 0) parts.push(`${loose} pcs`);
-
-      return {
-        totalQty,
-        cases,
-        boxes,
-        loose,
-        standaloneBoxes,
-        standaloneLoose,
-        packType,
-        summary: parts.join(" + ")
-      };
-    }
-
-    function getItemMovement(productId) {
-      let sold = 0;
-      let ret = 0;
-      enteredBills.forEach(b => {
-        b.items.forEach(i => {
-          if (i.id === productId) {
-            sold += i.soldQty;
-            ret += i.returnQty;
-          }
-        });
-      });
-      return { sold, ret, netCollected: Math.max(0, sold - ret) };
+    function startNewLoad() {
+      loadSeq++;
+      const nextLoad = `LOAD-${String(loadSeq).padStart(2, '0')}`;
+      document.getElementById('current-load').value = nextLoad;
+      clearCurrentBill();
+      alert(`අලුත් Load එක ආරම්භ කළා: ${nextLoad}`);
     }
 
     function setViewMode(mode) {
@@ -583,7 +518,7 @@
               <thead>
                 <tr class="bg-slate-800 text-white text-xs uppercase">
                   <th class="py-2.5 px-3">Item</th>
-                  <th class="py-2.5 px-3 text-center">Qty → Case & Box</th>
+                  <th class="py-2.5 px-3 text-center">Stock</th>
                   <th class="py-2.5 px-3 text-right">Cost / Sell</th>
                   <th class="py-2.5 px-3 text-center">Action</th>
                 </tr>
@@ -592,26 +527,24 @@
         `;
 
         filtered.forEach(p => {
-          const qtyCalc = calculateCaseAndBox(p.stock, p.caseSize, p.packSize, p.packType);
           html += `
             <tr onclick="addItemToBill(${p.id})" class="hover:bg-cyan-50 cursor-pointer transition">
               <td class="py-2 px-3 flex items-center gap-2.5">
                 ${getListThumbnail(p)}
                 <div>
                   <p class="font-semibold text-slate-800 leading-tight">${p.name}</p>
-                  <span class="text-[11px] font-bold text-slate-400 mono">${p.code} • 1C=${p.caseSize} / 1${p.packType.charAt(0)}=${p.packSize}</span>
+                  <span class="text-[11px] font-bold text-slate-400 mono">${p.code}</span>
                 </div>
               </td>
               <td class="py-2 px-3 text-center">
-                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.stock > 20 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} mono">${p.stock} Qty</span>
-                <span class="block text-[10px] text-indigo-700 font-bold mono mt-0.5">${qtyCalc.summary}</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${p.stock > 20 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} mono">${p.stock}</span>
               </td>
               <td class="py-2 px-3 text-right mono">
                 <span class="text-[11px] text-amber-700 block">C: ${p.costPrice.toFixed(2)}</span>
                 <span class="font-bold text-slate-900 text-xs">S: ${p.price.toFixed(2)}</span>
               </td>
               <td class="py-2 px-3 text-center flex items-center justify-center gap-1.5">
-                <button onclick="event.stopPropagation(); openEditItemModal(${p.id})" title="Edit Qty / Case / Box / Price" class="bg-slate-200 hover:bg-slate-300 text-slate-700 w-7 h-7 rounded-lg text-xs">
+                <button onclick="event.stopPropagation(); openEditItemModal(${p.id})" title="Edit Price / Stock" class="bg-slate-200 hover:bg-slate-300 text-slate-700 w-7 h-7 rounded-lg text-xs">
                   <i class="fa-solid fa-pen"></i>
                 </button>
                 <button class="bg-cyan-600 hover:bg-cyan-700 text-white w-7 h-7 rounded-lg text-xs shadow-xs">
@@ -633,9 +566,6 @@
             ? `<span class="absolute bottom-1.5 right-1.5 z-20 bg-cyan-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-md mono">In Bill: ${inCart.soldQty}</span>` 
             : '';
 
-          const qtyCalc = calculateCaseAndBox(p.stock, p.caseSize, p.packSize, p.packType);
-          const unitProfit = p.price - p.costPrice;
-
           html += `
             <div onclick="addItemToBill(${p.id})" class="${activeRing} rounded-2xl border shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-cyan-400 cursor-pointer transition-all duration-200 overflow-hidden flex flex-col justify-between group relative">
               
@@ -644,7 +574,7 @@
                 <span class="absolute top-1.5 left-1.5 z-20 bg-slate-900/80 backdrop-blur-xs text-cyan-300 text-[9px] font-bold px-1.5 py-0.5 rounded-md mono border border-white/10">
                   ${p.code}
                 </span>
-                <button onclick="event.stopPropagation(); openEditItemModal(${p.id})" title="Edit Qty / Case / Box / Price" class="absolute top-1.5 right-1.5 z-20 w-6 h-6 rounded-md bg-slate-900/75 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center text-[10px] border border-white/10 transition">
+                <button onclick="event.stopPropagation(); openEditItemModal(${p.id})" title="Edit Cost / Sell / Stock" class="absolute top-1.5 right-1.5 z-20 w-6 h-6 rounded-md bg-slate-900/75 hover:bg-cyan-500 text-slate-300 hover:text-white flex items-center justify-center text-[10px] border border-white/10 transition">
                   <i class="fa-solid fa-pen"></i>
                 </button>
                 ${getCardTopMedia(p)}
@@ -655,24 +585,16 @@
                   <h3 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug group-hover:text-cyan-700 transition">
                     ${p.name}
                   </h3>
-                  <!-- Item Qty to Case & Box breakdown -->
-                  <div class="mt-1 px-1.5 py-1 rounded-md bg-indigo-50/90 border border-indigo-100 text-[10px] text-indigo-950 font-bold mono">
-                    <div class="flex justify-between">
-                      <span>Qty: ${p.stock}</span>
-                      <span class="text-indigo-700">${qtyCalc.summary}</span>
-                    </div>
-                  </div>
                 </div>
 
-                <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
+                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
                   <div>
-                    <span class="block text-[9px] text-amber-700 font-semibold mono">
-                      Cost: Rs.${p.costPrice.toFixed(2)}
+                    <span class="block text-[9px] font-semibold ${p.stock > 20 ? 'text-emerald-600' : 'text-rose-600'} mono">
+                      Stock: ${p.stock} • Cost: ${p.costPrice.toFixed(0)}
                     </span>
                     <span class="text-xs font-extrabold ${p.price === 0 ? 'text-slate-400' : 'text-slate-900'} mono">
-                      Sell: Rs.${p.price.toFixed(2)}
+                      Rs.${p.price.toFixed(2)}
                     </span>
-                    ${(p.costPrice > 0 || p.price > 0) ? `<span class="block text-[9px] font-bold mono ${unitProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">Profit/pc: ${unitProfit.toFixed(2)}</span>` : ''}
                   </div>
 
                   <button class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white flex items-center justify-center text-xs shadow-2xs transition-all">
@@ -759,7 +681,7 @@
           <div class="py-2.5 px-2 bg-white hover:bg-slate-50 rounded-lg grid grid-cols-12 items-center gap-1">
             <div class="col-span-5 pr-1">
               <p class="text-xs font-bold text-slate-800 leading-tight">${item.name}</p>
-              <p class="text-[10px] text-slate-500 mono">${item.code} • Sell Rs.${item.price.toFixed(2)}</p>
+              <p class="text-[10px] text-slate-500 mono">${item.code} • Rs.${item.price.toFixed(2)}</p>
             </div>
 
             <div class="col-span-2 text-center">
@@ -804,6 +726,7 @@
         return;
       }
 
+      const loadName = document.getElementById('current-load').value.trim() || `LOAD-${String(loadSeq).padStart(2, '0')}`;
       const billNo = document.getElementById('bill-number').value.trim() || `BILL-${autoBillSeq}`;
       const shopName = document.getElementById('customer-name').value.trim() || "General Shop";
       const routeName = document.getElementById('route-name').value.trim() || "Main Route";
@@ -825,6 +748,7 @@
       const netBill = grossSold - totalReturn;
 
       enteredBills.push({
+        loadName,
         billNo,
         shopName,
         routeName,
@@ -836,6 +760,7 @@
       });
 
       document.getElementById('header-bill-count').textContent = enteredBills.length;
+      document.getElementById('done-load').textContent = loadName;
       document.getElementById('done-bill-no').textContent = billNo;
       document.getElementById('done-shop').textContent = `${shopName} (${routeName})`;
       document.getElementById('done-gross').textContent = `Rs. ${grossSold.toFixed(2)}`;
@@ -871,29 +796,26 @@
           costPrice: p.costPrice,
           price: p.price,
           stock: p.stock,
-          caseSize: p.caseSize,
-          packType: p.packType,
-          packSize: p.packSize,
           soldQty: 0,
           returnQty: 0,
-          netRev: 0,
           netProfit: 0
         };
       });
 
-      let routeStats = {};
+      let loadStats = {};
 
       enteredBills.forEach(b => {
         totalGross += b.grossSold;
         totalReturns += b.totalReturn;
         totalNet += b.netBill;
 
-        if (!routeStats[b.routeName]) {
-          routeStats[b.routeName] = { bills: 0, netSales: 0, returns: 0 };
+        const lKey = b.loadName || "LOAD-01";
+        if (!loadStats[lKey]) {
+          loadStats[lKey] = { bills: 0, netSales: 0, returns: 0 };
         }
-        routeStats[b.routeName].bills += 1;
-        routeStats[b.routeName].netSales += b.netBill;
-        routeStats[b.routeName].returns += b.totalReturn;
+        loadStats[lKey].bills += 1;
+        loadStats[lKey].netSales += b.netBill;
+        loadStats[lKey].returns += b.totalReturn;
 
         b.items.forEach(i => {
           if (itemStats[i.id]) {
@@ -901,10 +823,8 @@
             st.soldQty += i.soldQty;
             st.returnQty += i.returnQty;
             const netQty = i.soldQty - i.returnQty;
-            st.netRev += netQty * i.price;
-            const itemProfit = netQty * (i.price - i.costPrice);
-            st.netProfit += itemProfit;
-            totalNetProfit += itemProfit;
+            st.netProfit += netQty * (i.price - i.costPrice);
+            totalNetProfit += netQty * (i.price - i.costPrice);
           }
         });
       });
@@ -939,57 +859,34 @@
           </div>
         `).join('');
 
-      const routeKeys = Object.keys(routeStats);
-      document.getElementById('route-perf-list').innerHTML = routeKeys.length === 0 
-        ? `<p class="text-slate-400 py-4 text-center">No route data yet</p>`
-        : routeKeys.map(r => `
+      const loadKeys = Object.keys(loadStats);
+      document.getElementById('load-perf-list').innerHTML = loadKeys.length === 0 
+        ? `<p class="text-slate-400 py-4 text-center">No load data yet</p>`
+        : loadKeys.map(l => `
           <div class="py-2 flex justify-between items-center">
             <div>
-              <p class="font-bold text-slate-800">${r}</p>
-              <p class="text-[10px] text-slate-500">${routeStats[r].bills} Bills • Ret: Rs.${routeStats[r].returns.toFixed(0)}</p>
+              <p class="font-bold text-slate-800 mono">${l}</p>
+              <p class="text-[10px] text-slate-500">${loadStats[l].bills} Bills • Ret: Rs.${loadStats[l].returns.toFixed(0)}</p>
             </div>
-            <span class="font-extrabold text-indigo-700 mono">Rs.${routeStats[r].netSales.toFixed(2)}</span>
+            <span class="font-extrabold text-cyan-800 mono">Rs.${loadStats[l].netSales.toFixed(2)}</span>
           </div>
         `).join('');
 
       const tbody = document.getElementById('item-analytics-body');
-      tbody.innerHTML = statsArray.map(i => {
-        const qtyCalc = calculateCaseAndBox(i.stock, i.caseSize, i.packSize, i.packType);
-
-        let badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">No Movement</span>`;
-        if (i.returnQty > 0 && i.returnQty >= i.soldQty * 0.3) {
-          badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">High Return Alert</span>`;
-        } else if (i.stock < 25) {
-          badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">Low Stock - Reorder</span>`;
-        } else if (i.soldQty > 0) {
-          badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Fast Moving</span>`;
-        }
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="p-2.5 mono font-bold text-slate-500">${i.code}</td>
-            <td class="p-2.5">
-              <p class="font-semibold text-slate-800">${i.name}</p>
-              <span class="text-[10px] text-slate-400 mono">1 Case = ${i.caseSize} • 1 ${i.packType} = ${i.packSize}</span>
-            </td>
-            <td class="p-2.5 text-right mono text-[11px]">
-              <span class="text-amber-700 block">Cost: ${i.costPrice.toFixed(2)}</span>
-              <span class="font-bold text-slate-900">Sell: ${i.price.toFixed(2)}</span>
-            </td>
-            <td class="p-2.5 text-center mono">
-              <span class="font-bold text-emerald-700">${i.soldQty}</span> / <span class="font-bold text-rose-600">${i.returnQty}</span>
-            </td>
-            <td class="p-2.5 text-center mono">
-              <span class="font-extrabold text-slate-800 block">${i.stock} Qty</span>
-              <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${qtyCalc.summary}</span>
-            </td>
-            <td class="p-2.5 text-right mono font-extrabold ${i.netProfit >= 0 ? 'text-cyan-800' : 'text-rose-600'}">
-              Rs. ${i.netProfit.toFixed(2)}
-            </td>
-            <td class="p-2.5 text-center">${badge}</td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = statsArray.map(i => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 mono font-bold text-slate-500">${i.code}</td>
+          <td class="p-2.5 font-semibold text-slate-800">${i.name}</td>
+          <td class="p-2.5 text-right mono text-[11px]">
+            <span class="text-amber-700 block">C: ${i.costPrice.toFixed(2)}</span>
+            <span class="font-bold text-slate-900">S: ${i.price.toFixed(2)}</span>
+          </td>
+          <td class="p-2.5 text-center mono font-bold text-emerald-700">${i.soldQty}</td>
+          <td class="p-2.5 text-center mono font-bold text-rose-600">${i.returnQty}</td>
+          <td class="p-2.5 text-right mono font-bold ${i.netProfit >= 0 ? 'text-cyan-800' : 'text-rose-600'}">Rs. ${i.netProfit.toFixed(2)}</td>
+          <td class="p-2.5 text-center mono">${i.stock}</td>
+        </tr>
+      `).join('');
 
       document.getElementById('analytics-modal').classList.remove('hidden');
       document.getElementById('analytics-modal').classList.add('flex');
@@ -1000,27 +897,13 @@
       document.getElementById('analytics-modal').classList.remove('flex');
     }
 
-    function updateItemCalculators() {
+    function updateProfitPreview() {
       const cost = parseFloat(document.getElementById('new-cost').value) || 0;
       const sell = parseFloat(document.getElementById('new-price').value) || 0;
       const diff = sell - cost;
-      const profitEl = document.getElementById('preview-profit-val');
-      profitEl.textContent = `Rs. ${diff.toFixed(2)}`;
-      profitEl.className = `font-extrabold mono ${diff > 0 ? 'text-emerald-700' : diff < 0 ? 'text-rose-600' : 'text-slate-700'}`;
-
-      const qty = parseInt(document.getElementById('new-stock').value) || 0;
-      const caseSize = Math.max(1, parseInt(document.getElementById('new-case-size').value) || 1);
-      const packType = document.getElementById('new-pack-type').value;
-      const packSize = Math.max(1, parseInt(document.getElementById('new-pack-size').value) || 1);
-
-      document.getElementById('lbl-pack-size').textContent = `1 ${packType} = Qty *`;
-
-      const res = calculateCaseAndBox(qty, caseSize, packSize, packType);
-      document.getElementById('calc-total-qty-badge').textContent = `${res.totalQty} pcs`;
-      document.getElementById('item-pack-breakdown-text').textContent =
-        `${res.cases} Case • ${res.boxes} ${packType} • ${res.loose} Loose pcs`;
-      document.getElementById('item-pack-breakdown-detail').textContent =
-        `(1 Case = ${caseSize} pcs, 1 ${packType} = ${packSize} pcs | ${packType} පමණක් ගණනය කළොත්: ${res.standaloneBoxes} ${packType} + ${res.standaloneLoose} pcs)`;
+      const el = document.getElementById('preview-profit-val');
+      el.textContent = `Rs. ${diff.toFixed(2)}`;
+      el.className = `font-extrabold mono ${diff > 0 ? 'text-emerald-700' : diff < 0 ? 'text-rose-600' : 'text-slate-700'}`;
     }
 
     function openItemModal() {
@@ -1031,11 +914,8 @@
       document.getElementById('new-cost').value = "";
       document.getElementById('new-price').value = "";
       document.getElementById('new-stock').value = "100";
-      document.getElementById('new-case-size').value = "48";
-      document.getElementById('new-pack-type').value = "Box";
-      document.getElementById('new-pack-size').value = "24";
       document.getElementById('new-image').value = "";
-      updateItemCalculators();
+      updateProfitPreview();
       document.getElementById('item-modal').classList.remove('hidden');
       document.getElementById('item-modal').classList.add('flex');
     }
@@ -1050,11 +930,8 @@
       document.getElementById('new-cost').value = p.costPrice || 0;
       document.getElementById('new-price').value = p.price || 0;
       document.getElementById('new-stock').value = p.stock;
-      document.getElementById('new-case-size').value = p.caseSize || 48;
-      document.getElementById('new-pack-type').value = p.packType || "Box";
-      document.getElementById('new-pack-size').value = p.packSize || 24;
       document.getElementById('new-image').value = p.image || "";
-      updateItemCalculators();
+      updateProfitPreview();
       document.getElementById('item-modal').classList.remove('hidden');
       document.getElementById('item-modal').classList.add('flex');
     }
@@ -1072,15 +949,12 @@
       const costPrice = parseFloat(document.getElementById('new-cost').value) || 0;
       const price = parseFloat(document.getElementById('new-price').value) || 0;
       const stock = Math.max(0, parseInt(document.getElementById('new-stock').value) || 0);
-      const caseSize = Math.max(1, parseInt(document.getElementById('new-case-size').value) || 1);
-      const packType = document.getElementById('new-pack-type').value;
-      const packSize = Math.max(1, parseInt(document.getElementById('new-pack-size').value) || 1);
       const image = document.getElementById('new-image').value.trim();
 
       if (editId) {
         const idx = products.findIndex(p => p.id == editId);
         if (idx !== -1) {
-          products[idx] = { ...products[idx], code, name, costPrice, price, stock, caseSize, packType, packSize, image };
+          products[idx] = { ...products[idx], code, name, costPrice, price, stock, image };
         }
       } else {
         products.push({
@@ -1090,9 +964,6 @@
           costPrice,
           price,
           stock,
-          caseSize,
-          packType,
-          packSize,
           image
         });
       }
