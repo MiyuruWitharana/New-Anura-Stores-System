@@ -351,11 +351,11 @@
             <input type="number" id="new-stock" required min="0" placeholder="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg mono" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Image URL (Optional)</label>
-            <input type="url" id="new-image" placeholder="Leave empty for logo" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Image Path / URL (Optional)</label>
+            <input type="text" id="new-image" placeholder="images/item.jpg" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" />
           </div>
         </div>
-        <p class="text-[11px] text-slate-400">* Image URL එකක් නොදැම්මොත් ඉබේම Royal Agency Logo එක වැටේ.</p>
+        <p class="text-[11px] text-slate-400">* Image එකක් නොදැම්මොත් ඉබේම Royal Agency Logo එක වැටේ.</p>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-lg bg-slate-200 font-bold text-slate-700">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Save Item</button>
@@ -368,41 +368,41 @@
   <!-- JAVASCRIPT LOGIC -->
   <!-- ========================================================= -->
   <script>
-    // Your Exact 30 Agency Items
+    // 30 Agency Items matched with all uploaded images in ./images/
     let products = [
-      { id: 1, code: "ITM-01", name: "Marshmellows 50g", price: 0.00, stock: 100, image: "" },
-      { id: 2, code: "ITM-02", name: "Marshmellows 80g", price: 0.00, stock: 100, image: "" },
-      { id: 3, code: "ITM-03", name: "Marshmellows 200g", price: 0.00, stock: 100, image: "" },
-      { id: 4, code: "ITM-04", name: "Marshmellows canister", price: 0.00, stock: 100, image: "" },
-      { id: 5, code: "ITM-05", name: "Marshmellows Bottle", price: 0.00, stock: 100, image: "" },
+      { id: 1, code: "ITM-01", name: "Marshmellows 50g", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
+      { id: 2, code: "ITM-02", name: "Marshmellows 80g", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
+      { id: 3, code: "ITM-03", name: "Marshmellows 200g", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
+      { id: 4, code: "ITM-04", name: "Marshmellows canister", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
+      { id: 5, code: "ITM-05", name: "Marshmellows Bottle", price: 0.00, stock: 100, image: "images/Marrchmellows.jfif" },
 
       { id: 6, code: "ITM-06", name: "Jigle wigle BBQ", price: 0.00, stock: 100, image: "" },
-      { id: 7, code: "ITM-07", name: "Jigle wigle chilli cheese", price: 0.00, stock: 100, image: "" },
-      { id: 8, code: "ITM-08", name: "Jigle wigle Onion", price: 0.00, stock: 100, image: "" },
-      { id: 9, code: "ITM-09", name: "Chacha 13g", price: 0.00, stock: 100, image: "" },
-      { id: 10, code: "ITM-10", name: "Chacha 25g", price: 0.00, stock: 100, image: "" },
-      { id: 11, code: "ITM-11", name: "Chacha 13g BBQ", price: 0.00, stock: 100, image: "" },
-      { id: 12, code: "ITM-12", name: "Chacha 25g BBQ", price: 0.00, stock: 100, image: "" },
-      { id: 13, code: "ITM-13", name: "Tipi chips Tomato", price: 0.00, stock: 100, image: "" },
-      { id: 14, code: "ITM-14", name: "Tipi chips Cheese", price: 0.00, stock: 100, image: "" },
-      { id: 15, code: "ITM-15", name: "Tipi chips BBQ", price: 0.00, stock: 100, image: "" },
+      { id: 7, code: "ITM-07", name: "Jigle wigle chilli cheese", price: 0.00, stock: 100, image: "images/JigleWigle CHILLEESE.jfif" },
+      { id: 8, code: "ITM-08", name: "Jigle wigle Onion", price: 0.00, stock: 100, image: "images/JigleWigle OnIAn.jfif" },
+      { id: 9, code: "ITM-09", name: "Chacha 13g", price: 0.00, stock: 100, image: "images/chachaORI.jfif" },
+      { id: 10, code: "ITM-10", name: "Chacha 25g", price: 0.00, stock: 100, image: "images/chachaORI.jfif" },
+      { id: 11, code: "ITM-11", name: "Chacha 13g BBQ", price: 0.00, stock: 100, image: "images/chachaBBQ.jfif" },
+      { id: 12, code: "ITM-12", name: "Chacha 25g BBQ", price: 0.00, stock: 100, image: "images/chachaBBQ.jfif" },
+      { id: 13, code: "ITM-13", name: "Tipi chips Tomato", price: 0.00, stock: 100, image: "images/TipichipsTOMATTO.jpg" },
+      { id: 14, code: "ITM-14", name: "Tipi chips Cheese", price: 0.00, stock: 100, image: "images/TipichipsCHEECE.jpg" },
+      { id: 15, code: "ITM-15", name: "Tipi chips BBQ", price: 0.00, stock: 100, image: "images/TipichipsBBQ.jfif" },
 
       { id: 16, code: "ITM-16", name: "Wafers (vanilla)", price: 0.00, stock: 100, image: "" },
-      { id: 17, code: "ITM-17", name: "Wafers (chocolate)", price: 0.00, stock: 100, image: "" },
+      { id: 17, code: "ITM-17", name: "Wafers (chocolate)", price: 0.00, stock: 100, image: "images/WafersCHOCALETE.jfif" },
       { id: 18, code: "ITM-18", name: "Wafers (strawberry)", price: 0.00, stock: 100, image: "" },
 
       { id: 19, code: "ITM-19", name: "Fruit jelly pouch 75g", price: 0.00, stock: 100, image: "" },
       { id: 20, code: "ITM-20", name: "Fruit jelly pouch 125g", price: 0.00, stock: 100, image: "" },
-      { id: 21, code: "ITM-21", name: "Fruit jelly Bottle", price: 0.00, stock: 100, image: "" },
+      { id: 21, code: "ITM-21", name: "Fruit jelly Bottle", price: 0.00, stock: 100, image: "images/GLUCO RASA BOTTLE.jfif" },
 
       { id: 22, code: "ITM-22", name: "Toffee (Tamarind)", price: 0.00, stock: 100, image: "" },
       { id: 23, code: "ITM-23", name: "Toffee (Cool Mint)", price: 0.00, stock: 100, image: "" },
       { id: 24, code: "ITM-24", name: "Toffee (Cola candy)", price: 0.00, stock: 100, image: "" },
 
-      { id: 25, code: "ITM-25", name: "Pepermint (Box 48)", price: 0.00, stock: 100, image: "" },
-      { id: 26, code: "ITM-26", name: "Pepermint (Box 96)", price: 0.00, stock: 100, image: "" },
-      { id: 27, code: "ITM-27", name: "Pepermint (Canister)", price: 0.00, stock: 100, image: "" },
-      { id: 28, code: "ITM-28", name: "Pepermint Bottle", price: 0.00, stock: 100, image: "" },
+      { id: 25, code: "ITM-25", name: "Pepermint (Box 48)", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
+      { id: 26, code: "ITM-26", name: "Pepermint (Box 96)", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
+      { id: 27, code: "ITM-27", name: "Pepermint (Canister)", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
+      { id: 28, code: "ITM-28", name: "Pepermint Bottle", price: 0.00, stock: 100, image: "images/PEPARMInT.jfif" },
       { id: 29, code: "ITM-29", name: "Fruit Tablet Bottle", price: 0.00, stock: 100, image: "" },
       { id: 30, code: "ITM-30", name: "Strawberry Tablet Bottle", price: 0.00, stock: 100, image: "" }
     ];
@@ -458,15 +458,14 @@
 
       if (p.image && p.image.trim() !== "") {
         return `
-          <div class="h-20 w-full bg-slate-100 relative overflow-hidden">
-            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="h-20 w-full bg-white relative overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div style="display:none;" class="w-full h-full agency-logo-bg flex-col items-center justify-center relative">
               <div class="w-9 h-9 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 z-10">
                 <i class="fa-solid fa-boxes-stacked text-sm"></i>
               </div>
               <span class="text-[8px] font-extrabold tracking-[0.2em] text-amber-400 mt-1 z-10">NEW ANURA</span>
             </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
           </div>
         `;
       } else {
@@ -546,7 +545,7 @@
             <div onclick="addItemToBill(${p.id})" class="${activeRing} rounded-2xl border shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-amber-400 cursor-pointer transition-all duration-200 overflow-hidden flex flex-col justify-between group relative">
               
               <!-- Top Image / Royal Logo Banner -->
-              <div class="relative">
+              <div class="relative border-b border-slate-100">
                 ${selectedBadge}
                 <span class="absolute top-1.5 left-1.5 z-20 bg-slate-950/75 backdrop-blur-xs text-amber-300 text-[9px] font-bold px-1.5 py-0.5 rounded-md mono border border-white/10">
                   ${p.code}
@@ -891,7 +890,7 @@
       document.getElementById('item-modal').classList.add('flex');
     }
 
-    // Open Edit Existing Item Modal (To update Price, Stock, or Image)
+    // Open Edit Existing Item Modal
     function openEditItemModal(id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
